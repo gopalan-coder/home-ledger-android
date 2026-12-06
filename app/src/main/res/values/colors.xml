@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_navy">#12263A</color>
+    <color name="brand_bg_light">#EEF2F6</color>
+    <color name="brand_bg_dark">#0F1720</color>
+</resources>

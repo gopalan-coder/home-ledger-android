@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home Ledger</title>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#12202e;--mut:#5d6b79;--line:#d6dee6;--acc:#1b4965;--on:#fff;--inc:#0b7a5a;--exp:#b3263e;--warn:#fff1c9;--bar:#dde5ec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#17222e;--ink:#e6edf4;--mut:#97a6b5;--line:#2a3a4a;--acc:#6cb4d9;--on:#0b1620;--inc:#4cc9a0;--exp:#ff7b8f;--warn:#3a3217;--bar:#243342;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#17222e;--ink:#e6edf4;--mut:#97a6b5;--line:#2a3a4a;--acc:#6cb4d9;--on:#0b1620;--inc:#4cc9a0;--exp:#ff7b8f;--warn:#3a3217;--bar:#243342;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums}
+.w{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:15px;font-weight:700;margin:0 0 12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}.ctl select{width:auto}
+.hero{background:#12263a;color:#f2f7fb;border-radius:6px;padding:22px 20px;margin-bottom:14px}
+.hero small{color:#b4c6d6;font-size:14px}
+.hero .big{font-size:clamp(36px,9vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:4px 0 14px}
+.hero .trk{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+.hero .trk u{position:absolute;top:0;width:3px;height:100%;background:#fff}
+.bar.g i{background:var(--inc)}
+.hero .trk i{display:block;height:100%;background:#ff9aa9}
+.hero .two{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}
+.hero b{display:block;font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+input,select,button{font:inherit;color:inherit}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 14px}
+button.p{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+nav{display:flex;gap:4px;margin-bottom:14px;border-bottom:2px solid var(--line)}
+nav button{border:0;background:none;border-radius:0;padding:10px 16px;font-weight:600;color:var(--mut);margin-bottom:-2px;border-bottom:2px solid transparent}
+nav button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.bar{height:8px;border-radius:4px;background:var(--bar);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--exp)}
+.inc{color:var(--inc)}.exp{color:var(--exp)}
+.mut{color:var(--mut);font-size:14px}
+.k{display:block;color:var(--mut);font-size:13px}.kv{font-size:20px;font-weight:700}
+.alert{background:var(--warn);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--exp);border-radius:4px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}
+.x{padding:3px 9px;color:var(--mut);border:0;background:none}
+[hidden]{display:none!important}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#12263a"/><path d="M12 31 32 13l20 18" fill="none" stroke="#6fe0b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="36" width="28" height="4" rx="2" fill="#f2f7fb"/><rect x="18" y="43" width="20" height="4" rx="2" fill="#f2f7fb"/><rect x="18" y="50" width="24" height="4" rx="2" fill="#f2f7fb"/><circle cx="47.5" cy="52" r="3.2" fill="#ff9aa9"/></symbol></svg><div class="w">
+<header><h1 style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" aria-hidden="true"><use href="#lg"/></svg>Home Ledger</h1>
+<div class="ctl"><select id="lang" aria-label="Language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option><option value="es">Español</option></select><select id="cur" aria-label="Currency" data-in hidden><option>₹</option><option>$</option><option>€</option><option>£</option></select><input id="ym" type="month" aria-label="Month" data-in hidden><span id="who" class="mut" data-in hidden style="align-self:center"></span><button id="out" data-in hidden data-i="out"></button></div></header>
+<div id="auth"><div class="card" style="max-width:380px;margin:40px auto"><form id="af"><svg width="56" height="56" aria-hidden="true" style="display:block;margin:0 auto 14px"><use href="#lg"/></svg><h2 id="atitle" data-i="li_t" style="font-size:20px"></h2><div style="margin-bottom:12px"><label for="un" data-i="un"></label><input id="un" autocomplete="username" maxlength="30"></div><div style="margin-bottom:12px"><label for="pw" data-i="pw"></label><input id="pw" type="password" autocomplete="current-password" maxlength="60"></div><p class="exp" id="amsg" role="alert" style="margin:0 0 10px"></p><button class="p" id="abtn" data-i="li_t" style="width:100%"></button><p style="text-align:center;margin:14px 0 0"><button type="button" id="asw" class="x" data-i="sw_reg" style="color:var(--acc)"></button></p><p class="mut" style="margin:14px 0 0" data-i="li_note"></p></form></div></div>
+<div id="app" hidden>
+<div id="alert"></div>
+<nav><button class="on" data-t="month" data-i="tab_month"></button><button data-t="year" data-i="tab_year"></button><button data-t="loans" data-i="tab_loans"></button><button data-t="settings" data-i="tab_set"></button></nav>
+
+<section id="t-month">
+<div class="hero" id="hero"></div>
+<div class="card"><h2 data-i="tgt_t"></h2><div class="grid"><div><label for="tg" data-i="tgt_l"></label><input id="tg" type="number" min="0" step="any" inputmode="decimal"></div></div><div id="tgv" style="margin-top:14px"></div></div>
+<div class="card"><h2 data-i="add_t"></h2>
+<div class="grid">
+<div><label for="ty" data-i="type"></label><select id="ty"><option value="inc" data-i="inc"></option><option value="exp" data-i="exp" selected></option></select></div>
+<div><label for="ca" data-i="cat"></label><select id="ca"></select></div>
+<div><label for="am" data-i="amt"></label><input id="am" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="dt" data-i="date"></label><input id="dt" type="date"></div>
+<div><label for="nt" data-i="note"></label><input id="nt" maxlength="60"></div>
+</div><p style="margin:14px 0 0"><button class="p" id="addTx" data-i="add"></button></p></div>
+<div class="card"><h2 data-i="cats_t"></h2><div id="cats"></div></div>
+<div class="card"><h2 data-i="list_t"></h2><div id="list"></div></div>
+<div class="card"><h2 data-i="rem_t"></h2>
+<label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input type="checkbox" id="nf" style="width:auto"><span data-i="rem_c"></span></label>
+<p style="display:flex;gap:8px;flex-wrap:wrap"><button id="prev" data-i="prev"></button><button id="perm" data-i="perm"></button></p>
+<p class="mut" id="pmsg" style="margin:0"></p></div>
+</section>
+
+<section id="t-year" hidden>
+<div class="card"><div class="row" style="border:0;padding:0"><h2 style="margin:0" data-i="year_t"></h2><input id="yr" type="number" min="2000" max="2100" style="width:100px" aria-label="Year"></div>
+<div class="grid" id="ysum" style="margin-top:14px"></div></div>
+<div class="card scroll"><table id="ytab"></table></div>
+<div class="card"><h2 data-i="ycats_t"></h2><div id="ycats"></div></div>
+</section>
+
+<section id="t-loans" hidden>
+<div class="card"><h2 data-i="loan_t"></h2>
+<div class="grid">
+<div><label for="ln" data-i="lname"></label><input id="ln" maxlength="40" data-ph="lph"></div>
+<div><label for="lp" data-i="lp"></label><input id="lp" type="number" min="0" step="any" inputmode="decimal"></div>
+<div><label for="lr" data-i="lr"></label><input id="lr" type="number" min="0" step="any" inputmode="decimal" placeholder="8.5"></div>
+<div><label for="lu" data-i="lu"></label><select id="lu"><option value="year" data-i="pa"></option><option value="month" data-i="pm"></option></select></div>
+<div><label for="lt" data-i="lt"></label><input id="lt" type="number" min="0" step="1" inputmode="numeric"></div>
+<div><label for="ls" data-i="ls"></label><input id="ls" type="month"></div>
+</div>
+<p class="mut" data-i="lhint"></p>
+<button class="p" id="addLoan" data-i="ladd"></button></div>
+<div id="loans"></div>
+<p class="mut" data-i="lnote"></p>
+</section>
+<section id="t-settings" hidden>
+<div class="card"><h2 data-i="set_t"></h2><div class="grid"><div><label for="su" data-i="un"></label><input id="su" maxlength="30" autocomplete="off"></div><div><label for="sp" data-i="set_cp"></label><input id="sp" type="password" autocomplete="current-password" maxlength="60"></div><div><label for="sn" data-i="set_np"></label><input id="sn" type="password" autocomplete="new-password" maxlength="60"></div></div><p class="mut" data-i="set_hint"></p><p id="smsg" role="status" style="margin:0 0 10px"></p><button class="p" id="ssave" data-i="set_save"></button></div>
+<div class="card"><h2 data-i="del_t"></h2><p class="mut" data-i="del_note"></p><div class="grid" style="align-items:end"><div><label for="dp" data-i="set_cp"></label><input id="dp" type="password" autocomplete="off" maxlength="60"></div><div><button id="del" data-i="del_b" style="color:var(--exp)"></button></div></div><p id="dmsg" role="status" style="margin:10px 0 0"></p></div>
+</section>
+</div></div>
+<script src="android-bridge.js"></script>
+<script>
+const T={
+en:{tab_month:'Month',tab_year:'Year',tab_loans:'Loans',add_t:'Add income or expense',type:'Type',inc:'Income',exp:'Expense',exps:'Expenses',cat:'Category',amt:'Amount',date:'Date',note:'Note (optional)',add:'Add entry',cats_t:'Where the money went',list_t:'Entries this month',rem_t:'Month-end reminder',rem_c:'Remind me of my expenses in the last 3 days of each month',prev:'Preview reminder',perm:'Turn on device alerts',pmsg:'Device alerts appear when this page is open during the last 3 days of the month.',pon:'Device alerts are on. They appear when this page is open in the last 3 days of the month.',pno:'Permission not granted. The in-page reminder still works.',pna:'Device alerts are not available here. The in-page reminder still works.',year_t:'Year summary',ycats_t:'Where the year went',loan_t:'Add a loan',lname:'Name',lph:'Home loan',lp:'Amount borrowed',lr:'Interest rate (%)',lu:'Rate is',pa:'Per annum',pm:'Per month',lt:'Months to repay (optional)',ls:'First payment month',lhint:'Leave months empty to count interest only. With months filled in, the monthly payment is a standard EMI.',ladd:'Add loan',lnote:'Loan payments are added to expenses automatically in every month they fall due.',
+c_Salary:'Salary',c_Business:'Business','c_Rent received':'Rent received','c_Other income':'Other income',c_Groceries:'Groceries',c_Rent:'Rent',c_Utilities:'Utilities',c_Transport:'Transport',c_Education:'Education',c_Health:'Health','c_Eating out':'Eating out',c_Shopping:'Shopping',c_Other:'Other','c_Loan payments':'Loan payments',
+e_cats:'No spending recorded yet. Add an expense to see the split.',e_list:'Nothing here yet. Add your first income or expense above.',e_loans:'No loans yet. Add one above to include its interest in your monthly expenses.',bal_for:'Balance for {m}',spent:'Spent of income',bal:'Balance',inc_in:'Income in {y}',exp_in:'Expenses in {y}',saved:'Saved',ldesc:'{p} at {r}% {u}, which is {a}% per annum or {b}% per month.',st:'Starts {m} and runs {n} months.',sti:'Starts {m}, interest only.',pay_m:'Payment each month',int1:'Interest in first month',int_t:'Total interest over the term',al_t:'Month-end check-in for {m}',al_b:'You have spent {e} against income of {i}, leaving {b}.',al_top:'Biggest expense: {c} at {v}.',al_neg:'You are spending more than you earn this month.',dis:'Dismiss',tab_set:'Settings',set_t:'Account settings',set_cp:'Current password',set_np:'New password (leave empty to keep)',set_hint:'Enter your current password to confirm any change.',set_save:'Save changes',set_ok:'Changes saved.',set_none:'Nothing to change.',set_bad:'Current password is wrong.',del_t:'Delete account',del_note:'This permanently removes this account and all its entries, loans and targets from this browser.',del_b:'Delete my account',li_t:'Sign in',rg_t:'Create account',un:'Username',pw:'Password (at least 4 characters)',sw_reg:'New here? Create an account',sw_li:'Already have an account? Sign in',e_bad:'Wrong username or password.',e_taken:'That username is already taken.',e_short:'Enter a username and a password of at least 4 characters.',out:'Sign out',li_note:'Each account keeps its own income, expenses, loans and saving target. Accounts are stored in this browser only.',tgt_t:'Saving target',tgt_l:'Amount to save each month',tgt_none:'Set a target to track your savings this month.',tgt_prog:'Saved {s} of {t}',tgt_ok:'Target reached.',tgt_left:'You can spend {x} more and still reach your target.',tgt_short:'You are {x} short of your target.',nt:'Month-end check-in',nb:'Expenses {e}, income {i}, balance {b}'},
+ta:{tab_month:'மாதம்',tab_year:'ஆண்டு',tab_loans:'கடன்கள்',add_t:'வருமானம் அல்லது செலவைச் சேர்',type:'வகை',inc:'வருமானம்',exp:'செலவு',exps:'செலவுகள்',cat:'பிரிவு',amt:'தொகை',date:'தேதி',note:'குறிப்பு (விருப்பம்)',add:'பதிவைச் சேர்',cats_t:'பணம் எங்கே போனது',list_t:'இந்த மாதப் பதிவுகள்',rem_t:'மாத இறுதி நினைவூட்டல்',rem_c:'ஒவ்வொரு மாதமும் கடைசி 3 நாட்களில் என் செலவுகளை நினைவூட்டு',prev:'நினைவூட்டலை முன்னோட்டம் பார்',perm:'சாதன அறிவிப்புகளை இயக்கு',pmsg:'மாதத்தின் கடைசி 3 நாட்களில் இந்தப் பக்கம் திறந்திருந்தால் சாதன அறிவிப்புகள் தோன்றும்.',pon:'சாதன அறிவிப்புகள் இயக்கப்பட்டன. மாதத்தின் கடைசி 3 நாட்களில் இந்தப் பக்கம் திறந்திருந்தால் தோன்றும்.',pno:'அனுமதி வழங்கப்படவில்லை. பக்கத்திலுள்ள நினைவூட்டல் தொடர்ந்து செயல்படும்.',pna:'இங்கே சாதன அறிவிப்புகள் கிடைக்கவில்லை. பக்கத்திலுள்ள நினைவூட்டல் தொடர்ந்து செயல்படும்.',year_t:'ஆண்டு சுருக்கம்',ycats_t:'இந்த ஆண்டு பணம் எங்கே போனது',loan_t:'கடனைச் சேர்',lname:'பெயர்',lph:'வீட்டுக் கடன்',lp:'வாங்கிய தொகை',lr:'வட்டி விகிதம் (%)',lu:'விகிதம்',pa:'ஆண்டுக்கு',pm:'மாதத்துக்கு',lt:'திருப்பிச் செலுத்தும் மாதங்கள் (விருப்பம்)',ls:'முதல் தவணை மாதம்',lhint:'மாதங்களை காலியாக விட்டால் வட்டி மட்டும் கணக்கிடப்படும். மாதங்களை நிரப்பினால் மாதத் தவணை (EMI) கணக்கிடப்படும்.',ladd:'கடனைச் சேர்',lnote:'கடன் தவணைகள் ஒவ்வொரு மாதமும் தானாகவே செலவில் சேர்க்கப்படும்.',
+c_Salary:'சம்பளம்',c_Business:'வணிகம்','c_Rent received':'பெற்ற வாடகை','c_Other income':'பிற வருமானம்',c_Groceries:'மளிகை',c_Rent:'வாடகை',c_Utilities:'மின்/நீர் கட்டணங்கள்',c_Transport:'போக்குவரத்து',c_Education:'கல்வி',c_Health:'மருத்துவம்','c_Eating out':'வெளியே சாப்பாடு',c_Shopping:'ஷாப்பிங்',c_Other:'மற்றவை','c_Loan payments':'கடன் தவணைகள்',
+e_cats:'இன்னும் செலவு எதுவும் பதிவாகவில்லை. பிரிவு வாரியாகப் பார்க்க ஒரு செலவைச் சேர்.',e_list:'இன்னும் எதுவும் இல்லை. மேலே முதல் வருமானம் அல்லது செலவைச் சேர்.',e_loans:'இன்னும் கடன்கள் இல்லை. மாதாந்திர செலவில் வட்டியைச் சேர்க்க மேலே ஒன்றைச் சேர்.',bal_for:'{m} மாத இருப்பு',spent:'வருமானத்தில் செலவு',bal:'இருப்பு',inc_in:'{y} வருமானம்',exp_in:'{y} செலவுகள்',saved:'சேமிப்பு',ldesc:'{p} தொகைக்கு {r}% {u}; அதாவது ஆண்டுக்கு {a}% அல்லது மாதத்துக்கு {b}%.',st:'{m} முதல் {n} மாதங்கள்.',sti:'{m} முதல், வட்டி மட்டும்.',pay_m:'மாதத் தவணை',int1:'முதல் மாத வட்டி',int_t:'முழு காலத்தின் மொத்த வட்டி',al_t:'{m} மாத இறுதி சரிபார்ப்பு',al_b:'{i} வருமானத்தில் {e} செலவு செய்துள்ளீர்கள்; மீதம் {b}.',al_top:'மிகப் பெரிய செலவு: {c}, {v}.',al_neg:'இந்த மாதம் வருமானத்தை விட அதிகமாகச் செலவு செய்கிறீர்கள்.',dis:'மூடு',tab_set:'அமைப்புகள்',set_t:'கணக்கு அமைப்புகள்',set_cp:'தற்போதைய கடவுச்சொல்',set_np:'புதிய கடவுச்சொல் (மாற்ற வேண்டாமெனில் காலியாக விடவும்)',set_hint:'எந்த மாற்றத்தையும் உறுதிப்படுத்த தற்போதைய கடவுச்சொல்லை உள்ளிடவும்.',set_save:'மாற்றங்களைச் சேமி',set_ok:'மாற்றங்கள் சேமிக்கப்பட்டன.',set_none:'மாற்ற எதுவும் இல்லை.',set_bad:'தற்போதைய கடவுச்சொல் தவறு.',del_t:'கணக்கை நீக்கு',del_note:'இந்தக் கணக்கும் அதன் அனைத்துப் பதிவுகள், கடன்கள், இலக்குகளும் இந்த உலாவியிலிருந்து நிரந்தரமாக நீக்கப்படும்.',del_b:'என் கணக்கை நீக்கு',li_t:'உள்நுழை',rg_t:'கணக்கை உருவாக்கு',un:'பயனர் பெயர்',pw:'கடவுச்சொல் (குறைந்தது 4 எழுத்துகள்)',sw_reg:'புதியவரா? கணக்கை உருவாக்கு',sw_li:'ஏற்கனவே கணக்கு உள்ளதா? உள்நுழை',e_bad:'பயனர் பெயர் அல்லது கடவுச்சொல் தவறு.',e_taken:'இந்தப் பயனர் பெயர் ஏற்கனவே எடுக்கப்பட்டுவிட்டது.',e_short:'பயனர் பெயரையும் குறைந்தது 4 எழுத்துகள் கொண்ட கடவுச்சொல்லையும் உள்ளிடவும்.',out:'வெளியேறு',li_note:'ஒவ்வொரு கணக்கும் தனக்கான வருமானம், செலவுகள், கடன்கள், சேமிப்பு இலக்கை வைத்திருக்கும். கணக்குகள் இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.',tgt_t:'சேமிப்பு இலக்கு',tgt_l:'ஒவ்வொரு மாதமும் சேமிக்க வேண்டிய தொகை',tgt_none:'இந்த மாத சேமிப்பைக் கண்காணிக்க ஓர் இலக்கை அமைக்கவும்.',tgt_prog:'{t} இலக்கில் {s} சேமிக்கப்பட்டது',tgt_ok:'இலக்கை அடைந்துவிட்டீர்கள்.',tgt_left:'இன்னும் {x} செலவு செய்தாலும் உங்கள் இலக்கை அடையலாம்.',tgt_short:'உங்கள் இலக்கை அடைய {x} குறைவாக உள்ளது.',nt:'மாத இறுதி சரிபார்ப்பு',nb:'செலவு {e}, வருமானம் {i}, இருப்பு {b}'},
+hi:{tab_month:'महीना',tab_year:'साल',tab_loans:'कर्ज़',add_t:'आय या खर्च जोड़ें',type:'प्रकार',inc:'आय',exp:'खर्च',exps:'खर्च',cat:'श्रेणी',amt:'राशि',date:'तारीख़',note:'टिप्पणी (वैकल्पिक)',add:'प्रविष्टि जोड़ें',cats_t:'पैसा कहाँ गया',list_t:'इस महीने की प्रविष्टियाँ',rem_t:'महीने के अंत की याद दिलाना',rem_c:'हर महीने के आख़िरी 3 दिनों में मुझे मेरे खर्च याद दिलाएँ',prev:'याद दिलाना देखें',perm:'डिवाइस अलर्ट चालू करें',pmsg:'महीने के आख़िरी 3 दिनों में यह पेज खुला हो तो डिवाइस अलर्ट दिखेंगे।',pon:'डिवाइस अलर्ट चालू हैं। महीने के आख़िरी 3 दिनों में यह पेज खुला हो तो दिखेंगे।',pno:'अनुमति नहीं मिली। पेज के अंदर का रिमाइंडर फिर भी काम करेगा।',pna:'यहाँ डिवाइस अलर्ट उपलब्ध नहीं हैं। पेज के अंदर का रिमाइंडर फिर भी काम करेगा।',year_t:'साल का सारांश',ycats_t:'साल भर पैसा कहाँ गया',loan_t:'कर्ज़ जोड़ें',lname:'नाम',lph:'होम लोन',lp:'ली गई राशि',lr:'ब्याज दर (%)',lu:'दर',pa:'प्रति वर्ष',pm:'प्रति माह',lt:'चुकाने के महीने (वैकल्पिक)',ls:'पहली किस्त का महीना',lhint:'महीने खाली छोड़ने पर सिर्फ़ ब्याज गिना जाएगा। महीने भरने पर मासिक किस्त (EMI) निकलेगी।',ladd:'कर्ज़ जोड़ें',lnote:'कर्ज़ की किस्तें हर महीने अपने आप खर्च में जुड़ जाती हैं।',
+c_Salary:'वेतन',c_Business:'व्यवसाय','c_Rent received':'मिला किराया','c_Other income':'अन्य आय',c_Groceries:'किराना',c_Rent:'किराया',c_Utilities:'बिजली-पानी आदि',c_Transport:'यातायात',c_Education:'शिक्षा',c_Health:'स्वास्थ्य','c_Eating out':'बाहर खाना',c_Shopping:'खरीदारी',c_Other:'अन्य','c_Loan payments':'कर्ज़ की किस्तें',
+e_cats:'अभी कोई खर्च दर्ज नहीं है। बँटवारा देखने के लिए खर्च जोड़ें।',e_list:'अभी कुछ नहीं है। ऊपर अपनी पहली आय या खर्च जोड़ें।',e_loans:'अभी कोई कर्ज़ नहीं है। मासिक खर्च में ब्याज जोड़ने के लिए ऊपर एक जोड़ें।',bal_for:'{m} की शेष राशि',spent:'आय का खर्च',bal:'शेष',inc_in:'{y} की आय',exp_in:'{y} के खर्च',saved:'बचत',ldesc:'{p} पर {r}% {u}, यानी {a}% प्रति वर्ष या {b}% प्रति माह।',st:'{m} से शुरू, {n} महीनों के लिए।',sti:'{m} से शुरू, सिर्फ़ ब्याज।',pay_m:'हर महीने की किस्त',int1:'पहले महीने का ब्याज',int_t:'पूरी अवधि का कुल ब्याज',al_t:'{m} के अंत की जाँच',al_b:'आपने {i} की आय में से {e} खर्च किए हैं, शेष {b}।',al_top:'सबसे बड़ा खर्च: {c}, {v}।',al_neg:'इस महीने आप कमाई से ज़्यादा खर्च कर रहे हैं।',dis:'बंद करें',tab_set:'सेटिंग्स',set_t:'खाता सेटिंग्स',set_cp:'मौजूदा पासवर्ड',set_np:'नया पासवर्ड (न बदलना हो तो खाली छोड़ें)',set_hint:'कोई भी बदलाव पक्का करने के लिए अपना मौजूदा पासवर्ड डालें।',set_save:'बदलाव सहेजें',set_ok:'बदलाव सहेज लिए गए।',set_none:'बदलने के लिए कुछ नहीं है।',set_bad:'मौजूदा पासवर्ड ग़लत है।',del_t:'खाता हटाएँ',del_note:'यह इस खाते और उसकी सभी प्रविष्टियों, कर्ज़ों और लक्ष्यों को इस ब्राउज़र से हमेशा के लिए हटा देगा।',del_b:'मेरा खाता हटाएँ',li_t:'साइन इन करें',rg_t:'खाता बनाएँ',un:'उपयोगकर्ता नाम',pw:'पासवर्ड (कम से कम 4 अक्षर)',sw_reg:'नए हैं? खाता बनाएँ',sw_li:'पहले से खाता है? साइन इन करें',e_bad:'उपयोगकर्ता नाम या पासवर्ड ग़लत है।',e_taken:'यह उपयोगकर्ता नाम पहले से लिया जा चुका है।',e_short:'उपयोगकर्ता नाम और कम से कम 4 अक्षर का पासवर्ड दर्ज करें।',out:'साइन आउट',li_note:'हर खाते की अपनी आय, खर्च, कर्ज़ और बचत लक्ष्य होता है। खाते सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं।',tgt_t:'बचत लक्ष्य',tgt_l:'हर महीने बचाने की राशि',tgt_none:'इस महीने की बचत पर नज़र रखने के लिए लक्ष्य तय करें।',tgt_prog:'{t} के लक्ष्य में से {s} बचे',tgt_ok:'लक्ष्य पूरा हो गया।',tgt_left:'आप {x} और खर्च कर सकते हैं और फिर भी लक्ष्य पूरा होगा।',tgt_short:'आप लक्ष्य से {x} पीछे हैं।',nt:'महीने के अंत की जाँच',nb:'खर्च {e}, आय {i}, शेष {b}'},
+es:{tab_month:'Mes',tab_year:'Año',tab_loans:'Préstamos',add_t:'Añadir ingreso o gasto',type:'Tipo',inc:'Ingreso',exp:'Gasto',exps:'Gastos',cat:'Categoría',amt:'Importe',date:'Fecha',note:'Nota (opcional)',add:'Añadir',cats_t:'En qué se fue el dinero',list_t:'Movimientos del mes',rem_t:'Recordatorio de fin de mes',rem_c:'Recordarme mis gastos en los últimos 3 días de cada mes',prev:'Ver recordatorio',perm:'Activar avisos del dispositivo',pmsg:'Los avisos aparecen si esta página está abierta en los últimos 3 días del mes.',pon:'Avisos activados. Aparecen si esta página está abierta en los últimos 3 días del mes.',pno:'No se concedió el permiso. El recordatorio dentro de la página sigue funcionando.',pna:'Los avisos del dispositivo no están disponibles aquí. El recordatorio dentro de la página sigue funcionando.',year_t:'Resumen del año',ycats_t:'En qué se fue el año',loan_t:'Añadir un préstamo',lname:'Nombre',lph:'Hipoteca',lp:'Importe prestado',lr:'Tipo de interés (%)',lu:'El tipo es',pa:'Anual',pm:'Mensual',lt:'Meses para pagar (opcional)',ls:'Mes de la primera cuota',lhint:'Si dejas los meses vacíos, solo se cuentan los intereses. Con meses, la cuota mensual es una cuota fija (EMI).',ladd:'Añadir préstamo',lnote:'Las cuotas se suman a los gastos automáticamente en cada mes que corresponden.',
+c_Salary:'Salario',c_Business:'Negocio','c_Rent received':'Alquiler cobrado','c_Other income':'Otros ingresos',c_Groceries:'Supermercado',c_Rent:'Alquiler',c_Utilities:'Suministros',c_Transport:'Transporte',c_Education:'Educación',c_Health:'Salud','c_Eating out':'Restaurantes',c_Shopping:'Compras',c_Other:'Otros','c_Loan payments':'Cuotas de préstamos',
+e_cats:'Aún no hay gastos. Añade uno para ver el reparto.',e_list:'Aún no hay nada. Añade arriba tu primer ingreso o gasto.',e_loans:'Aún no hay préstamos. Añade uno arriba para incluir sus intereses en los gastos mensuales.',bal_for:'Saldo de {m}',spent:'Gastado del ingreso',bal:'Saldo',inc_in:'Ingresos de {y}',exp_in:'Gastos de {y}',saved:'Ahorrado',ldesc:'{p} al {r}% {u}, es decir {a}% anual o {b}% mensual.',st:'Empieza en {m} y dura {n} meses.',sti:'Empieza en {m}, solo intereses.',pay_m:'Cuota mensual',int1:'Intereses del primer mes',int_t:'Intereses totales del plazo',al_t:'Revisión de fin de mes de {m}',al_b:'Has gastado {e} frente a unos ingresos de {i}; quedan {b}.',al_top:'Mayor gasto: {c}, {v}.',al_neg:'Este mes gastas más de lo que ganas.',dis:'Cerrar',tab_set:'Ajustes',set_t:'Ajustes de la cuenta',set_cp:'Contraseña actual',set_np:'Nueva contraseña (vacío para conservar)',set_hint:'Escribe tu contraseña actual para confirmar cualquier cambio.',set_save:'Guardar cambios',set_ok:'Cambios guardados.',set_none:'No hay nada que cambiar.',set_bad:'La contraseña actual es incorrecta.',del_t:'Eliminar cuenta',del_note:'Esto elimina de forma permanente esta cuenta y todos sus movimientos, préstamos y metas de este navegador.',del_b:'Eliminar mi cuenta',li_t:'Iniciar sesión',rg_t:'Crear cuenta',un:'Usuario',pw:'Contraseña (mínimo 4 caracteres)',sw_reg:'¿Nuevo aquí? Crea una cuenta',sw_li:'¿Ya tienes cuenta? Inicia sesión',e_bad:'Usuario o contraseña incorrectos.',e_taken:'Ese usuario ya existe.',e_short:'Escribe un usuario y una contraseña de al menos 4 caracteres.',out:'Cerrar sesión',li_note:'Cada cuenta guarda sus propios ingresos, gastos, préstamos y meta de ahorro. Las cuentas se guardan solo en este navegador.',tgt_t:'Meta de ahorro',tgt_l:'Importe a ahorrar cada mes',tgt_none:'Fija una meta para seguir tu ahorro de este mes.',tgt_prog:'Ahorrado {s} de {t}',tgt_ok:'Meta alcanzada.',tgt_left:'Puedes gastar {x} más y aun así alcanzar tu meta.',tgt_short:'Te faltan {x} para tu meta.',nt:'Revisión de fin de mes',nb:'Gastos {e}, ingresos {i}, saldo {b}'}};
+const LOC={en:'en',ta:'ta-IN',hi:'hi-IN',es:'es'};
+const $=s=>$$(s)[0],$$=s=>document.querySelectorAll(s),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CAT={inc:['Salary','Business','Rent received','Other income'],exp:['Groceries','Rent','Utilities','Transport','Education','Health','Eating out','Shopping','Other']};
+let S={cur:'₹',tx:[],loans:[],notify:true,last:'',lang:''},who='',mode='in';
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+try{S.lang=localStorage.getItem('hl_lang')||''}catch(e){}
+const nav=(navigator.language||'en').slice(0,2);
+if(!T[S.lang])S.lang=T[nav]?nav:'en';
+const save=()=>{if(who)wr('hl_d_'+who,S)};
+const t=(k,v)=>{let s=T[S.lang][k]||T.en[k]||k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const tc=k=>t('c_'+k);
+let pkey='pmsg';
+const now=new Date(),today=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,cm=today.slice(0,7);
+let ym=cm,yr=now.getFullYear(),dismissed=false;
+const daysLeft=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate();
+const fmt=n=>(n<0?'−':'')+S.cur+Math.round(Math.abs(n)).toLocaleString(S.cur==='₹'?'en-IN':'en-US');
+const fmt2=n=>(n<0?'−':'')+S.cur+Math.abs(n).toLocaleString(S.cur==='₹'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const mname=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleString(LOC[S.lang],{month:'long',year:'numeric'});
+const mi=(a,b)=>(+a.slice(0,4)-+b.slice(0,4))*12+(+a.slice(5,7)-+b.slice(5,7));
+const mr=l=>l.unit==='year'?l.rate/1200:l.rate/100;
+const pay=l=>{const r=mr(l),P=l.principal,n=l.tenure;if(!n)return P*r;return r?P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):P/n};
+const loanFor=(l,m)=>{const k=mi(m,l.start);return k<0||(l.tenure&&k>=l.tenure)?0:pay(l)};
+function stats(m){let inc=0,exp=0,cats={};
+ S.tx.filter(x=>x.date.startsWith(m)).forEach(x=>{if(x.type==='inc')inc+=x.amt;else{exp+=x.amt;cats[x.cat]=(cats[x.cat]||0)+x.amt}});
+ const emi=S.loans.reduce((s,l)=>s+loanFor(l,m),0);if(emi){exp+=emi;cats['Loan payments']=emi}
+ return{inc,exp,cats,bal:inc-exp}}
+const catBars=c=>{const e=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(!e.length)return`<p class="mut">${t('e_cats')}</p>`;
+ return e.map(([k,v])=>`<div style="margin-bottom:10px"><div class="row" style="padding:0;border:0"><span>${esc(tc(k))}</span><b>${fmt(v)}</b></div><div class="bar"><i style="width:${v/e[0][1]*100}%"></i></div></div>`).join('')};
+function fillCat(){const v=$('#ca').value;$('#ca').innerHTML=CAT[$('#ty').value].map(c=>`<option value="${c}">${esc(tc(c))}</option>`).join('');if(v&&CAT[$('#ty').value].includes(v))$('#ca').value=v}
+function render(){
+ document.documentElement.lang=S.lang;
+ $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ $$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ $('#pmsg').textContent=t(pkey);fillCat();
+ $('#lang').value=S.lang;$('#cur').value=S.cur;$('#ym').value=ym;$('#yr').value=yr;$('#nf').checked=S.notify;
+ const s=stats(ym),pct=s.inc?Math.min(100,s.exp/s.inc*100):(s.exp?100:0);
+ const tg=S.target||0,tick=tg>0&&s.inc>0?`<u title="${t('tgt_t')}" style="left:${Math.max(0,(s.inc-tg)/s.inc*100)}%"></u>`:'';
+ $('#hero').innerHTML=`<small>${t('bal_for',{m:mname(ym)})}</small><div class="big">${fmt(s.bal)}</div><div class="trk"><i style="width:${pct}%"></i>${tick}</div><div class="two"><div><small>${t('inc')}</small><b style="color:#6fe0b8">${fmt(s.inc)}</b></div><div><small>${t('exps')}</small><b style="color:#ff9aa9">${fmt(s.exp)}</b></div><div><small>${t('spent')}</small><b>${s.inc?Math.round(s.exp/s.inc*100)+'%':'–'}</b></div></div>`;
+ $('#tg').value=tg||'';
+ const sv=Math.max(0,s.bal),pg=tg>0?Math.min(100,sv/tg*100):0;
+ $('#tgv').innerHTML=tg>0?`<div class="row" style="padding:0;border:0"><b>${t('tgt_prog',{s:fmt(sv),t:fmt(tg)})}</b><b>${Math.round(pg)}%</b></div><div class="bar g"><i style="width:${pg}%"></i></div><p class="mut" style="margin:10px 0 0">${tgtLine(s)}</p>`:`<p class="mut" style="margin:0">${t('tgt_none')}</p>`;
+ $('#cats').innerHTML=catBars(s.cats);
+ const L=S.tx.filter(x=>x.date.startsWith(ym)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('#list').innerHTML=L.length?L.map(x=>`<div class="row"><div>${esc(tc(x.cat))}<div class="mut">${+x.date.slice(8)} ${new Date(x.date+'T00:00').toLocaleString(LOC[S.lang],{month:'short'})}${x.note?', '+esc(x.note):''}</div></div><div><b class="${x.type}">${x.type==='inc'?'+':'−'}${fmt(x.amt)}</b> <button class="x" data-d="${x.id}" aria-label="×">✕</button></div></div>`).join(''):`<p class="mut">${t('e_list')}</p>`;
+ let ti=0,te=0,yc={},rows=`<tr><th>${t('tab_month')}</th><th>${t('inc')}</th><th>${t('exps')}</th><th>${t('bal')}</th><th style="width:22%">${t('spent')}</th></tr>`;
+ for(let i=1;i<=12;i++){const m=`${yr}-${pad(i)}`,x=stats(m),p=x.inc?Math.min(100,x.exp/x.inc*100):(x.exp?100:0);
+  ti+=x.inc;te+=x.exp;for(const k in x.cats)yc[k]=(yc[k]||0)+x.cats[k];
+  rows+=`<tr><td>${new Date(yr,i-1,1).toLocaleString(LOC[S.lang],{month:'short'})}</td><td class="inc">${fmt(x.inc)}</td><td class="exp">${fmt(x.exp)}</td><td>${fmt(x.bal)}</td><td><div class="bar"><i style="width:${p}%"></i></div></td></tr>`}
+ rows+=`<tr><td><b>${t('tab_year')}</b></td><td class="inc"><b>${fmt(ti)}</b></td><td class="exp"><b>${fmt(te)}</b></td><td><b>${fmt(ti-te)}</b></td><td></td></tr>`;
+ $('#ytab').innerHTML=rows;
+ $('#ysum').innerHTML=`<div><span class="k">${t('inc_in',{y:yr})}</span><span class="kv inc">${fmt(ti)}</span></div><div><span class="k">${t('exp_in',{y:yr})}</span><span class="kv exp">${fmt(te)}</span></div><div><span class="k">${t('saved')}</span><span class="kv">${fmt(ti-te)}</span></div>`;
+ $('#ycats').innerHTML=catBars(yc);
+ $('#loans').innerHTML=S.loans.length?S.loans.map(l=>{const r=mr(l),p=pay(l);
+  return `<div class="card"><div class="row" style="border:0;padding:0"><b>${esc(l.name)}</b><button class="x" data-l="${l.id}" aria-label="×">✕</button></div><p class="mut" style="margin:6px 0 12px">${t('ldesc',{p:fmt(l.principal),r:l.rate,u:t(l.unit==='year'?'pa':'pm').toLowerCase(),a:(r*1200).toFixed(2),b:(r*100).toFixed(2)})}<br>${l.tenure?t('st',{m:mname(l.start),n:l.tenure}):t('sti',{m:mname(l.start)})}</p><div class="grid"><div><span class="k">${t('pay_m')}</span><span class="kv">${fmt2(p)}</span></div><div><span class="k">${t('int1')}</span><span class="kv">${fmt2(l.principal*r)}</span></div>${l.tenure?`<div><span class="k">${t('int_t')}</span><span class="kv">${fmt2(p*l.tenure-l.principal)}</span></div>`:''}</div></div>`}).join(''):`<p class="mut">${t('e_loans')}</p>`;
+}
+function tgtLine(s){const g=S.target||0,v=s.bal;return v>=g?t('tgt_ok')+(v>g?' '+t('tgt_left',{x:fmt(v-g)}):''):t('tgt_short',{x:fmt(g-v)})}
+function alertBox(force){
+ const el=$('#alert');
+ if(!S.notify||dismissed||(!force&&daysLeft>2)){el.innerHTML='';return}
+ const s=stats(cm),top=Object.entries(s.cats).sort((a,b)=>b[1]-a[1])[0];
+ el.innerHTML=`<div class="alert" role="status"><div><b>${t('al_t',{m:mname(cm)})}</b><br>${t('al_b',{e:`<b class="exp">${fmt(s.exp)}</b>`,i:`<b class="inc">${fmt(s.inc)}</b>`,b:fmt(s.bal)})}${top?' '+t('al_top',{c:esc(tc(top[0])),v:fmt(top[1])}):''}${s.bal<0?'<br>'+t('al_neg'):''}${S.target>0?'<br>'+t('tgt_prog',{s:fmt(Math.max(0,s.bal)),t:fmt(S.target)})+'<br>'+tgtLine(s):''}</div><button id="dis">${t('dis')}</button></div>`;
+ $('#dis').onclick=()=>{dismissed=true;el.innerHTML=''};
+}
+function devNotify(){
+ try{if(S.notify&&daysLeft<=2&&S.last!==cm&&window.Notification&&Notification.permission==='granted'){const s=stats(cm);
+  new Notification(t('nt'),{body:t('nb',{e:fmt(s.exp),i:fmt(s.inc),b:fmt(s.bal)})});S.last=cm;save()}}catch(e){}
+}
+const redo=()=>{save();render();alertBox()};
+$('#ty').onchange=fillCat;
+$('#lang').onchange=e=>{S.lang=e.target.value;try{localStorage.setItem('hl_lang',S.lang)}catch(x){}redo()};
+$('#addTx').onclick=()=>{const amt=+$('#am').value,date=$('#dt').value;
+ if(!(amt>0)||!date){$('#am').focus();return}
+ S.tx.push({id:Date.now(),type:$('#ty').value,cat:$('#ca').value,amt,date,note:$('#nt').value.trim()});
+ $('#am').value='';$('#nt').value='';ym=date.slice(0,7);redo()};
+$('#addLoan').onclick=()=>{const principal=+$('#lp').value,rate=+$('#lr').value;
+ if(!(principal>0)||$('#lr').value===''||!(rate>=0)){(principal>0?$('#lr'):$('#lp')).focus();return}
+ S.loans.push({id:Date.now(),name:$('#ln').value.trim()||t('lph'),principal,rate,unit:$('#lu').value,tenure:Math.max(0,Math.floor(+$('#lt').value||0)),start:$('#ls').value||cm});
+ ['#ln','#lp','#lr','#lt'].forEach(i=>$(i).value='');redo()};
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),l=e.target.closest('[data-l]');
+ if(d)S.tx=S.tx.filter(x=>x.id!=d.dataset.d);else if(l)S.loans=S.loans.filter(x=>x.id!=l.dataset.l);else return;redo()});
+$$('nav button').forEach(b=>b.onclick=()=>{
+ $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ ['month','year','loans','settings'].forEach(k=>$('#t-'+k).hidden=k!==b.dataset.t)});
+$('#tg').onchange=e=>{S.target=Math.max(0,+e.target.value||0);redo()};
+$('#ym').onchange=e=>{ym=e.target.value||cm;render()};
+$('#yr').onchange=e=>{yr=+e.target.value||now.getFullYear();render()};
+$('#cur').onchange=e=>{S.cur=e.target.value;redo()};
+$('#nf').onchange=e=>{S.notify=e.target.checked;dismissed=false;redo()};
+$('#prev').onclick=()=>{dismissed=false;alertBox(true);window.scrollTo(0,0)};
+$('#perm').onclick=()=>{const set=k=>{pkey=k;$('#pmsg').textContent=t(k)};
+ try{Notification.requestPermission().then(p=>{set(p==='granted'?'pon':'pno');devNotify()}).catch(()=>set('pna'))}
+ catch(e){set('pna')}};
+const view=()=>{const on=!!who;$('#auth').hidden=on;$('#app').hidden=!on;$$('[data-in]').forEach(e=>e.hidden=!on);if(on){const nm=((rd('hl_users')||{})[who]||{}).n||who;$('#who').textContent=nm;$('#su').value=nm}};
+function setMode(m){mode=m;$('#atitle').dataset.i=$('#abtn').dataset.i=m==='in'?'li_t':'rg_t';$('#asw').dataset.i=m==='in'?'sw_reg':'sw_li';$('#pw').autocomplete=m==='in'?'current-password':'new-password';$('#amsg').textContent='';render()}
+const enc=async(p,s)=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+p)))).map(x=>x.toString(16).padStart(2,'0')).join('');
+function enter(k){const lg=S.lang;who=k;S=Object.assign({cur:'₹',tx:[],loans:[],notify:true,last:'',lang:lg},rd('hl_d_'+k)||{});S.lang=lg;
+ try{sessionStorage.setItem('hl_who',k)}catch(e){}
+ ym=cm;dismissed=false;$('#pw').value='';$('#amsg').textContent='';view();render();alertBox();devNotify()}
+async function submit(){const n=$('#un').value.trim(),p=$('#pw').value,k=n.toLowerCase(),U=rd('hl_users')||{},m=$('#amsg');
+ if(!n||p.length<4){m.textContent=t('e_short');return}
+ try{
+  if(mode==='up'){if(U[k]){m.textContent=t('e_taken');return}
+   const s=Array.from(crypto.getRandomValues(new Uint32Array(3))).join('');U[k]={n,s,h:await enc(p,s)};wr('hl_users',U);
+   if(Object.keys(U).length===1){const old=rd('homeledger');if(old)wr('hl_d_'+k,old)}}
+  else if(!U[k]||U[k].h!==await enc(p,U[k].s)){m.textContent=t('e_bad');return}
+  enter(k)}catch(e){m.textContent=t('e_bad')}}
+$('#out').onclick=()=>{const lg=S.lang;who='';S={cur:'₹',tx:[],loans:[],notify:true,last:'',lang:lg};try{sessionStorage.removeItem('hl_who')}catch(e){}$('#pw').value='';$$('nav button')[0].click();setMode('in');view()};
+$('#asw').onclick=()=>setMode(mode==='in'?'up':'in');
+$('#ssave').onclick=async()=>{const m=$('#smsg'),U=rd('hl_users')||{},me=U[who],nu=$('#su').value.trim(),nk=nu.toLowerCase(),np=$('#sn').value;
+ m.className='exp';
+ try{
+  if(!me||me.h!==await enc($('#sp').value,me.s)){m.textContent=t('set_bad');return}
+  if(!nu||(np&&np.length<4)){m.textContent=t('e_short');return}
+  if(nk!==who&&U[nk]){m.textContent=t('e_taken');return}
+  if(nu===me.n&&!np){m.textContent=t('set_none');m.className='mut';return}
+  if(np){me.s=Array.from(crypto.getRandomValues(new Uint32Array(3))).join('');me.h=await enc(np,me.s)}
+  me.n=nu;
+  if(nk!==who){const old=who;delete U[old];U[nk]=me;who=nk;try{localStorage.removeItem('hl_d_'+old);sessionStorage.setItem('hl_who',nk)}catch(e){}}
+  wr('hl_users',U);save();view();$('#sp').value='';$('#sn').value='';m.className='inc';m.textContent=t('set_ok')
+ }catch(e){m.textContent=t('set_bad')}};
+$('#del').onclick=async()=>{const m=$('#dmsg'),U=rd('hl_users')||{},me=U[who];m.className='exp';
+ try{if(!me||me.h!==await enc($('#dp').value,me.s)){m.textContent=t('set_bad');return}
+  const k=who;delete U[k];wr('hl_users',U);try{localStorage.removeItem('hl_d_'+k)}catch(e){}
+  $('#dp').value='';m.textContent='';$('#out').onclick()}catch(e){m.textContent=t('set_bad')}};
+$('#af').onsubmit=e=>{e.preventDefault();submit()};
+$('#dt').value=today;$('#ls').value=cm;setMode('in');
+try{const k=sessionStorage.getItem('hl_who');if(k&&(rd('hl_users')||{})[k])enter(k);else view()}catch(e){view()}
+</script></body></html>
