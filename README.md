@@ -1,6 +1,6 @@
 # Home Ledger (Android App)
 
-Android Studio project wrapping **Home Ledger** in a native WebView app with adaptive launcher icon, Supabase cross-device cloud sync, secure-context storage (`localStorage` + Web Crypto), light/dark theme support, and Android month-end reminder notifications.
+Android Studio project wrapping **Home Ledger** in a native WebView app with a Liquid Glass UI, adaptive launcher icon, Supabase cross-device cloud sync, built-in offline AI Manager (natural-language entry, auto-categorization, month-end forecast, and budget insights), secure-context storage (`localStorage` + Web Crypto), light/dark theme support, and Android month-end reminder notifications.
 
 ## Project Structure
 - `app/src/main/assets/index.html` — Home Ledger web app with Supabase auth & cross-device sync

@@ -3,52 +3,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Home Ledger</title>
 <style>
-:root{--bg:#eef2f6;--card:#fff;--ink:#12202e;--mut:#5d6b79;--line:#d6dee6;--acc:#1b4965;--on:#fff;--inc:#0b7a5a;--exp:#b3263e;--warn:#fff1c9;--bar:#dde5ec;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#17222e;--ink:#e6edf4;--mut:#97a6b5;--line:#2a3a4a;--acc:#6cb4d9;--on:#0b1620;--inc:#4cc9a0;--exp:#ff7b8f;--warn:#3a3217;--bar:#243342;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1720;--card:#17222e;--ink:#e6edf4;--mut:#97a6b5;--line:#2a3a4a;--acc:#6cb4d9;--on:#0b1620;--inc:#4cc9a0;--exp:#ff7b8f;--warn:#3a3217;--bar:#243342;color-scheme:dark}
+:root{--bg:#e4edf7;--bg2:#d9e7f5;--card:rgba(255,255,255,.56);--card2:rgba(255,255,255,.32);--ink:#0f1d2c;--mut:#4f6173;--line:rgba(255,255,255,.62);--line2:rgba(18,38,58,.11);--spec:rgba(255,255,255,.85);--sh:0 12px 34px rgba(16,38,60,.10),0 2px 8px rgba(16,38,60,.05);--acc:#155378;--acc2:#1f6f9f;--on:#fff;--inc:#097959;--exp:#c22543;--warn:rgba(255,244,206,.68);--bar:rgba(18,38,58,.11);--in:rgba(255,255,255,.52);--pill:rgba(255,255,255,.82);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08121d;--bg2:#0d1c2d;--card:rgba(25,41,58,.56);--card2:rgba(16,28,42,.38);--ink:#edf4fb;--mut:#9eb2c6;--line:rgba(255,255,255,.17);--line2:rgba(255,255,255,.10);--spec:rgba(255,255,255,.22);--sh:0 14px 38px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.25);--acc:#69b8e3;--acc2:#4fa3d1;--on:#071521;--inc:#59dfb2;--exp:#ff8498;--warn:rgba(72,58,20,.65);--bar:rgba(255,255,255,.13);--in:rgba(10,20,32,.48);--pill:rgba(255,255,255,.15);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08121d;--bg2:#0d1c2d;--card:rgba(25,41,58,.56);--card2:rgba(16,28,42,.38);--ink:#edf4fb;--mut:#9eb2c6;--line:rgba(255,255,255,.17);--line2:rgba(255,255,255,.10);--spec:rgba(255,255,255,.22);--sh:0 14px 38px rgba(0,0,0,.45),0 2px 10px rgba(0,0,0,.25);--acc:#69b8e3;--acc2:#4fa3d1;--on:#071521;--inc:#59dfb2;--exp:#ff8498;--warn:rgba(72,58,20,.65);--bar:rgba(255,255,255,.13);--in:rgba(10,20,32,.48);--pill:rgba(255,255,255,.15);color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100%}
 *{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums}
-.w{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+body{margin:0;min-height:100vh;background:linear-gradient(155deg,var(--bg),var(--bg2));color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil","Noto Sans Devanagari",sans-serif;font-variant-numeric:tabular-nums;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 10%,rgba(111,224,184,.34),transparent 42%),radial-gradient(circle at 88% 16%,rgba(108,180,217,.36),transparent 44%),radial-gradient(circle at 78% 78%,rgba(255,154,169,.26),transparent 42%),radial-gradient(circle at 18% 82%,rgba(108,180,217,.22),transparent 45%)}
+.w{max-width:860px;margin:0 auto;padding:18px 14px 52px}
 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
-h1{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:0}
-h2{font-size:15px;font-weight:700;margin:0 0 12px}
-.ctl{display:flex;gap:8px;flex-wrap:wrap}.ctl select{width:auto}
-.hero{background:#12263a;color:#f2f7fb;border-radius:6px;padding:22px 20px;margin-bottom:14px}
-.hero small{color:#b4c6d6;font-size:14px}
-.hero .big{font-size:clamp(36px,9vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:4px 0 14px}
-.hero .trk{height:10px;border-radius:5px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
-.hero .trk u{position:absolute;top:0;width:3px;height:100%;background:#fff}
-.bar.g i{background:var(--inc)}
-.hero .trk i{display:block;height:100%;background:#ff9aa9}
-.hero .two{display:flex;gap:28px;margin-top:14px;flex-wrap:wrap}
-.hero b{display:block;font-size:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:14px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin:0}
+h2{font-size:15px;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ctl select,.ctl input{width:auto}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(18,38,58,.86),rgba(26,71,100,.72));backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 40px rgba(12,28,46,.24);color:#f2f7fb;border-radius:24px;padding:22px 20px;margin-bottom:14px}
+.hero::after{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;background:radial-gradient(circle,rgba(111,224,184,.22),transparent 70%);pointer-events:none}
+.hero small{color:#c6d8e8;font-size:13px}
+.hero .big{font-size:clamp(34px,9vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin:4px 0 14px;text-shadow:0 2px 14px rgba(0,0,0,.18)}
+.hero .trk{height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;position:relative;box-shadow:inset 0 1px 2px rgba(0,0,0,.22)}
+.hero .trk u{position:absolute;top:0;width:3px;height:100%;background:#fff;box-shadow:0 0 6px #fff}
+.bar.g i{background:linear-gradient(90deg,var(--inc),#6fe0b8)}
+.hero .trk i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff9aa9,#ff6f87)}
+.hero .two{display:flex;gap:24px;margin-top:14px;flex-wrap:wrap}
+.hero b{display:block;font-size:19px}
+.card{background:linear-gradient(145deg,var(--card),var(--card2));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--spec),var(--sh);border-radius:22px;padding:17px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
 input,select,button{font:inherit;color:inherit}
-input,select{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:9px 10px;width:100%;min-width:0}
-input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:9px 14px}
-button.p{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
-nav{display:flex;gap:4px;margin-bottom:14px;border-bottom:2px solid var(--line)}
-nav button{border:0;background:none;border-radius:0;padding:10px 16px;font-weight:600;color:var(--mut);margin-bottom:-2px;border-bottom:2px solid transparent}
-nav button.on{color:var(--ink);border-bottom-color:var(--acc)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+input,select{background:var(--in);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);box-shadow:inset 0 1px 0 var(--spec);border-radius:14px;padding:10px 12px;width:100%;min-width:0;transition:border-color .2s,box-shadow .2s}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(105,184,227,.30)}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px;font-weight:500}
+button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(145deg,var(--card),var(--card2));backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 var(--spec),0 4px 12px rgba(12,28,46,.06);border-radius:14px;padding:9px 15px;transition:transform .14s ease,box-shadow .2s ease,opacity .2s ease}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.6;cursor:wait}
+button.p{background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--on);border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px rgba(21,83,120,.26);font-weight:700}
+nav{display:flex;gap:4px;margin-bottom:16px;padding:5px;border-radius:999px;background:linear-gradient(145deg,var(--card),var(--card2));backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--spec),var(--sh);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{border:1px solid transparent;background:none;backdrop-filter:none;box-shadow:none;border-radius:999px;padding:8px 15px;font-weight:600;color:var(--mut);flex:1 0 auto}
+nav button.on{color:var(--ink);background:var(--pill);border-color:var(--line);box-shadow:inset 0 1px 0 var(--spec),0 4px 12px rgba(12,28,46,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{padding:6px 12px;font-size:13px;border-radius:999px;background:var(--in);border:1px solid var(--line)}
+.chat{display:flex;flex-direction:column;gap:9px;max-height:320px;overflow-y:auto;margin-bottom:12px;padding-right:2px}
+.msg{padding:10px 14px;border-radius:18px;max-width:88%;font-size:14px;white-space:pre-line;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.msg.u{align-self:flex-end;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--on);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(21,83,120,.22);border-bottom-right-radius:6px}
+.msg.b{align-self:flex-start;background:var(--in);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--spec);border-bottom-left-radius:6px}
+.ai-in{display:flex;gap:8px}.ai-in input{flex:1}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--in);border:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line2)}
 .row:last-child{border:0}
-.bar{height:8px;border-radius:4px;background:var(--bar);overflow:hidden;margin-top:5px}
-.bar i{display:block;height:100%;background:var(--exp)}
+.bar{height:8px;border-radius:999px;background:var(--bar);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--exp),#ff9aa9)}
 .inc{color:var(--inc)}.exp{color:var(--exp)}
 .mut{color:var(--mut);font-size:14px}
 .k{display:block;color:var(--mut);font-size:13px}.kv{font-size:20px;font-weight:700}
-.alert{background:var(--warn);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--exp);border-radius:4px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.alert{background:var(--warn);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--exp);box-shadow:inset 0 1px 0 var(--spec),var(--sh);border-radius:18px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:520px}
-th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);font-size:14px}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line2);font-size:14px}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--mut);font-weight:600}
-.x{padding:3px 9px;color:var(--mut);border:0;background:none}
+.x{padding:4px 10px;color:var(--mut);border:0;background:none;box-shadow:none;backdrop-filter:none}
 [hidden]{display:none!important}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#12263a"/><path d="M12 31 32 13l20 18" fill="none" stroke="#6fe0b8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="36" width="28" height="4" rx="2" fill="#f2f7fb"/><rect x="18" y="43" width="20" height="4" rx="2" fill="#f2f7fb"/><rect x="18" y="50" width="24" height="4" rx="2" fill="#f2f7fb"/><circle cx="47.5" cy="52" r="3.2" fill="#ff9aa9"/></symbol></svg><div class="w">
 <header><h1 style="display:flex;align-items:center;gap:10px"><svg width="34" height="34" aria-hidden="true"><use href="#lg"/></svg>Home Ledger</h1>
@@ -56,7 +69,7 @@ th{color:var(--mut);font-weight:600}
 <div id="auth"><div class="card" style="max-width:380px;margin:40px auto"><form id="af"><svg width="56" height="56" aria-hidden="true" style="display:block;margin:0 auto 14px"><use href="#lg"/></svg><h2 id="atitle" data-i="li_t" style="font-size:20px"></h2><div style="margin-bottom:12px"><label for="un" data-i="un"></label><input id="un" autocomplete="username" maxlength="30"></div><div style="margin-bottom:12px"><label for="pw" data-i="pw"></label><input id="pw" type="password" autocomplete="current-password" maxlength="60"></div><p class="exp" id="amsg" role="alert" style="margin:0 0 10px"></p><button class="p" id="abtn" data-i="li_t" style="width:100%"></button><p style="text-align:center;margin:14px 0 0"><button type="button" id="asw" class="x" data-i="sw_reg" style="color:var(--acc)"></button></p><p class="mut" style="margin:14px 0 0" data-i="li_note"></p></form></div></div>
 <div id="app" hidden>
 <div id="alert"></div>
-<nav><button class="on" data-t="month" data-i="tab_month"></button><button data-t="year" data-i="tab_year"></button><button data-t="loans" data-i="tab_loans"></button><button data-t="settings" data-i="tab_set"></button></nav>
+<nav><button class="on" data-t="month" data-i="tab_month"></button><button data-t="year" data-i="tab_year"></button><button data-t="loans" data-i="tab_loans"></button><button data-t="ai" data-i="tab_ai"></button><button data-t="settings" data-i="tab_set"></button></nav>
 
 <section id="t-month">
 <div class="hero" id="hero"></div>
@@ -99,6 +112,14 @@ th{color:var(--mut);font-weight:600}
 <div id="loans"></div>
 <p class="mut" data-i="lnote"></p>
 </section>
+<section id="t-ai" hidden>
+<div class="card"><h2 data-i="ai_dash_t"></h2><div id="ai_dash"></div></div>
+<div class="card"><h2 data-i="ai_chat_t"></h2><p class="mut" style="margin-top:-4px" data-i="ai_sub"></p>
+<div class="chips" id="ai_chips"></div>
+<div class="chat" id="ai_log"></div>
+<form id="ai_f" class="ai-in"><input id="ai_q" maxlength="160" data-ph="ai_ph" autocomplete="off"><button class="p" id="ai_go" data-i="ai_send"></button></form>
+</div>
+</section>
 <section id="t-settings" hidden>
 <div class="card"><h2 data-i="set_t"></h2><div class="grid"><div><label for="su" data-i="un"></label><input id="su" maxlength="30" autocomplete="off"></div><div><label for="sp" data-i="set_cp"></label><input id="sp" type="password" autocomplete="current-password" maxlength="60"></div><div><label for="sn" data-i="set_np"></label><input id="sn" type="password" autocomplete="new-password" maxlength="60"></div></div><p class="mut" data-i="set_hint"></p><p id="smsg" role="status" style="margin:0 0 10px"></p><button class="p" id="ssave" data-i="set_save"></button></div>
 <div class="card"><h2 data-i="del_t"></h2><p class="mut" data-i="del_note"></p><div class="grid" style="align-items:end"><div><label for="dp" data-i="set_cp"></label><input id="dp" type="password" autocomplete="off" maxlength="60"></div><div><button id="del" data-i="del_b" style="color:var(--exp)"></button></div></div><p id="dmsg" role="status" style="margin:10px 0 0"></p></div>
@@ -109,16 +130,16 @@ th{color:var(--mut);font-weight:600}
 const T={
 en:{tab_month:'Month',tab_year:'Year',tab_loans:'Loans',add_t:'Add income or expense',type:'Type',inc:'Income',exp:'Expense',exps:'Expenses',cat:'Category',amt:'Amount',date:'Date',note:'Note (optional)',add:'Add entry',cats_t:'Where the money went',list_t:'Entries this month',rem_t:'Month-end reminder',rem_c:'Remind me of my expenses in the last 3 days of each month',prev:'Preview reminder',perm:'Turn on device alerts',pmsg:'Device alerts appear when this page is open during the last 3 days of the month.',pon:'Device alerts are on. They appear when this page is open in the last 3 days of the month.',pno:'Permission not granted. The in-page reminder still works.',pna:'Device alerts are not available here. The in-page reminder still works.',year_t:'Year summary',ycats_t:'Where the year went',loan_t:'Add a loan',lname:'Name',lph:'Home loan',lp:'Amount borrowed',lr:'Interest rate (%)',lu:'Rate is',pa:'Per annum',pm:'Per month',lt:'Months to repay (optional)',ls:'First payment month',lhint:'Leave months empty to count interest only. With months filled in, the monthly payment is a standard EMI.',ladd:'Add loan',lnote:'Loan payments are added to expenses automatically in every month they fall due.',
 c_Salary:'Salary',c_Business:'Business','c_Rent received':'Rent received','c_Other income':'Other income',c_Groceries:'Groceries',c_Rent:'Rent',c_Utilities:'Utilities',c_Transport:'Transport',c_Education:'Education',c_Health:'Health','c_Eating out':'Eating out',c_Shopping:'Shopping',c_Other:'Other','c_Loan payments':'Loan payments',
-e_cats:'No spending recorded yet. Add an expense to see the split.',e_list:'Nothing here yet. Add your first income or expense above.',e_loans:'No loans yet. Add one above to include its interest in your monthly expenses.',bal_for:'Balance for {m}',spent:'Spent of income',bal:'Balance',inc_in:'Income in {y}',exp_in:'Expenses in {y}',saved:'Saved',ldesc:'{p} at {r}% {u}, which is {a}% per annum or {b}% per month.',st:'Starts {m} and runs {n} months.',sti:'Starts {m}, interest only.',pay_m:'Payment each month',int1:'Interest in first month',int_t:'Total interest over the term',al_t:'Month-end check-in for {m}',al_b:'You have spent {e} against income of {i}, leaving {b}.',al_top:'Biggest expense: {c} at {v}.',al_neg:'You are spending more than you earn this month.',dis:'Dismiss',tab_set:'Settings',set_t:'Account settings',set_cp:'Current password',set_np:'New password (leave empty to keep)',set_hint:'Enter your current password to confirm any change.',set_save:'Save changes',set_ok:'Changes saved.',set_none:'Nothing to change.',set_bad:'Current password is wrong.',del_t:'Delete account',del_note:'This permanently removes this account and all its synced entries, loans and targets across your devices.',del_b:'Delete my account',li_t:'Sign in',rg_t:'Create account',un:'Username',pw:'Password (at least 4 characters)',sw_reg:'New here? Create an account',sw_li:'Already have an account? Sign in',e_bad:'Wrong username or password.',e_taken:'That username is already taken.',e_short:'Enter a username and a password of at least 4 characters.',e_net:'Could not reach the server. Check your internet connection and try again.',out:'Sign out',li_note:'Sign in with your username on any device to access and sync your income, expenses, loans and saving target.',tgt_t:'Saving target',tgt_l:'Amount to save each month',tgt_none:'Set a target to track your savings this month.',tgt_prog:'Saved {s} of {t}',tgt_ok:'Target reached.',tgt_left:'You can spend {x} more and still reach your target.',tgt_short:'You are {x} short of your target.',nt:'Month-end check-in',nb:'Expenses {e}, income {i}, balance {b}'},
+e_cats:'No spending recorded yet. Add an expense to see the split.',e_list:'Nothing here yet. Add your first income or expense above.',e_loans:'No loans yet. Add one above to include its interest in your monthly expenses.',bal_for:'Balance for {m}',spent:'Spent of income',bal:'Balance',inc_in:'Income in {y}',exp_in:'Expenses in {y}',saved:'Saved',ldesc:'{p} at {r}% {u}, which is {a}% per annum or {b}% per month.',st:'Starts {m} and runs {n} months.',sti:'Starts {m}, interest only.',pay_m:'Payment each month',int1:'Interest in first month',int_t:'Total interest over the term',al_t:'Month-end check-in for {m}',al_b:'You have spent {e} against income of {i}, leaving {b}.',al_top:'Biggest expense: {c} at {v}.',al_neg:'You are spending more than you earn this month.',dis:'Dismiss',tab_set:'Settings',set_t:'Account settings',set_cp:'Current password',set_np:'New password (leave empty to keep)',set_hint:'Enter your current password to confirm any change.',set_save:'Save changes',set_ok:'Changes saved.',set_none:'Nothing to change.',set_bad:'Current password is wrong.',del_t:'Delete account',del_note:'This permanently removes this account and all its synced entries, loans and targets across your devices.',del_b:'Delete my account',li_t:'Sign in',rg_t:'Create account',un:'Username',pw:'Password (at least 4 characters)',sw_reg:'New here? Create an account',sw_li:'Already have an account? Sign in',e_bad:'Wrong username or password.',e_taken:'That username is already taken.',e_short:'Enter a username and a password of at least 4 characters.',e_net:'Could not reach the server. Check your internet connection and try again.',out:'Sign out',li_note:'Sign in with your username on any device to access and sync your income, expenses, loans and saving target.',tgt_t:'Saving target',tgt_l:'Amount to save each month',tgt_none:'Set a target to track your savings this month.',tgt_prog:'Saved {s} of {t}',tgt_ok:'Target reached.',tgt_left:'You can spend {x} more and still reach your target.',tgt_short:'You are {x} short of your target.',nt:'Month-end check-in',nb:'Expenses {e}, income {i}, balance {b}',tab_ai:'AI',ai_dash_t:'AI financial health & forecast',ai_chat_t:'AI manager',ai_sub:'Type a natural command to add entries, manage loans/targets, or ask for insights offline.',ai_ph:'e.g. Spent 450 on groceries, or forecast',ai_send:'Ask',ai_hi:'Hi! I can add expenses/income ("Spent 350 on groceries", "Salary 50000"), add loans ("Loan Car 400000 9% 60 months"), set targets ("Target 15000"), undo last entry, or analyze your budget.',ai_score:'Health score',ai_great:'Healthy',ai_ok:'Steady',ai_low:'Needs focus',ai_proj:'Projected month-end',ai_daily:'Daily spend pace',ai_safe:'Safe daily spend',ai_added:'Added {ty}: {c} {a} on {d}. Month balance: {b}.',ai_ladded:'Added loan "{n}": {p} at {r}% ({m}/mo).',ai_tset:'Updated monthly saving target to {t}.',ai_undone:'Removed last entry: {c} ({a}).',ai_noundo:'No entries to undo.',ai_help:'Try:\n• "Spent 450 on groceries"\n• "Salary 50000"\n• "Loan Home 20L 8.5% 240 months"\n• "Set target 15000"\n• "Summary" / "Forecast" / "Advice" / "Loans" / "Undo"',ai_c_sum:'Summary',ai_c_for:'Forecast',ai_c_adv:'Budget advice',ai_c_ln:'Loan report',ai_c_un:'Undo last',ai_spike:'{c} spending is {p}% higher than last month ({prev} -> {cur}).',ai_emi_hi:'Loan payments take {p}% of this month\'s income; keep new EMIs cautious.',ai_on_track:'On pace to end {m} with {b} saved.'},
 ta:{tab_month:'மாதம்',tab_year:'ஆண்டு',tab_loans:'கடன்கள்',add_t:'வருமானம் அல்லது செலவைச் சேர்',type:'வகை',inc:'வருமானம்',exp:'செலவு',exps:'செலவுகள்',cat:'பிரிவு',amt:'தொகை',date:'தேதி',note:'குறிப்பு (விருப்பம்)',add:'பதிவைச் சேர்',cats_t:'பணம் எங்கே போனது',list_t:'இந்த மாதப் பதிவுகள்',rem_t:'மாத இறுதி நினைவூட்டல்',rem_c:'ஒவ்வொரு மாதமும் கடைசி 3 நாட்களில் என் செலவுகளை நினைவூட்டு',prev:'நினைவூட்டலை முன்னோட்டம் பார்',perm:'சாதன அறிவிப்புகளை இயக்கு',pmsg:'மாதத்தின் கடைசி 3 நாட்களில் இந்தப் பக்கம் திறந்திருந்தால் சாதன அறிவிப்புகள் தோன்றும்.',pon:'சாதன அறிவிப்புகள் இயக்கப்பட்டன. மாதத்தின் கடைசி 3 நாட்களில் இந்தப் பக்கம் திறந்திருந்தால் தோன்றும்.',pno:'அனுமதி வழங்கப்படவில்லை. பக்கத்திலுள்ள நினைவூட்டல் தொடர்ந்து செயல்படும்.',pna:'இங்கே சாதன அறிவிப்புகள் கிடைக்கவில்லை. பக்கத்திலுள்ள நினைவூட்டல் தொடர்ந்து செயல்படும்.',year_t:'ஆண்டு சுருக்கம்',ycats_t:'இந்த ஆண்டு பணம் எங்கே போனது',loan_t:'கடனைச் சேர்',lname:'பெயர்',lph:'வீட்டுக் கடன்',lp:'வாங்கிய தொகை',lr:'வட்டி விகிதம் (%)',lu:'விகிதம்',pa:'ஆண்டுக்கு',pm:'மாதத்துக்கு',lt:'திருப்பிச் செலுத்தும் மாதங்கள் (விருப்பம்)',ls:'முதல் தவணை மாதம்',lhint:'மாதங்களை காலியாக விட்டால் வட்டி மட்டும் கணக்கிடப்படும். மாதங்களை நிரப்பினால் மாதத் தவணை (EMI) கணக்கிடப்படும்.',ladd:'கடனைச் சேர்',lnote:'கடன் தவணைகள் ஒவ்வொரு மாதமும் தானாகவே செலவில் சேர்க்கப்படும்.',
 c_Salary:'சம்பளம்',c_Business:'வணிகம்','c_Rent received':'பெற்ற வாடகை','c_Other income':'பிற வருமானம்',c_Groceries:'மளிகை',c_Rent:'வாடகை',c_Utilities:'மின்/நீர் கட்டணங்கள்',c_Transport:'போக்குவரத்து',c_Education:'கல்வி',c_Health:'மருத்துவம்','c_Eating out':'வெளியே சாப்பாடு',c_Shopping:'ஷாப்பிங்',c_Other:'மற்றவை','c_Loan payments':'கடன் தவணைகள்',
-e_cats:'இன்னும் செலவு எதுவும் பதிவாகவில்லை. பிரிவு வாரியாகப் பார்க்க ஒரு செலவைச் சேர்.',e_list:'இன்னும் எதுவும் இல்லை. மேலே முதல் வருமானம் அல்லது செலவைச் சேர்.',e_loans:'இன்னும் கடன்கள் இல்லை. மாதாந்திர செலவில் வட்டியைச் சேர்க்க மேலே ஒன்றைச் சேர்.',bal_for:'{m} மாத இருப்பு',spent:'வருமானத்தில் செலவு',bal:'இருப்பு',inc_in:'{y} வருமானம்',exp_in:'{y} செலவுகள்',saved:'சேமிப்பு',ldesc:'{p} தொகைக்கு {r}% {u}; அதாவது ஆண்டுக்கு {a}% அல்லது மாதத்துக்கு {b}%.',st:'{m} முதல் {n} மாதங்கள்.',sti:'{m} முதல், வட்டி மட்டும்.',pay_m:'மாதத் தவணை',int1:'முதல் மாத வட்டி',int_t:'முழு காலத்தின் மொத்த வட்டி',al_t:'{m} மாத இறுதி சரிபார்ப்பு',al_b:'{i} வருமானத்தில் {e} செலவு செய்துள்ளீர்கள்; மீதம் {b}.',al_top:'மிகப் பெரிய செலவு: {c}, {v}.',al_neg:'இந்த மாதம் வருமானத்தை விட அதிகமாகச் செலவு செய்கிறீர்கள்.',dis:'மூடு',tab_set:'அமைப்புகள்',set_t:'கணக்கு அமைப்புகள்',set_cp:'தற்போதைய கடவுச்சொல்',set_np:'புதிய கடவுச்சொல் (மாற்ற வேண்டாமெனில் காலியாக விடவும்)',set_hint:'எந்த மாற்றத்தையும் உறுதிப்படுத்த தற்போதைய கடவுச்சொல்லை உள்ளிடவும்.',set_save:'மாற்றங்களைச் சேமி',set_ok:'மாற்றங்கள் சேமிக்கப்பட்டன.',set_none:'மாற்ற எதுவும் இல்லை.',set_bad:'தற்போதைய கடவுச்சொல் தவறு.',del_t:'கணக்கை நீக்கு',del_note:'இந்தக் கணக்கும் அதன் அனைத்துப் பதிவுகள், கடன்கள், இலக்குகளும் எல்லாச் சாதனங்களிலிருந்தும் நிரந்தரமாக நீக்கப்படும்.',del_b:'என் கணக்கை நீக்கு',li_t:'உள்நுழை',rg_t:'கணக்கை உருவாக்கு',un:'பயனர் பெயர்',pw:'கடவுச்சொல் (குறைந்தது 4 எழுத்துகள்)',sw_reg:'புதியவரா? கணக்கை உருவாக்கு',sw_li:'ஏற்கனவே கணக்கு உள்ளதா? உள்நுழை',e_bad:'பயனர் பெயர் அல்லது கடவுச்சொல் தவறு.',e_taken:'இந்தப் பயனர் பெயர் ஏற்கனவே எடுக்கப்பட்டுவிட்டது.',e_short:'பயனர் பெயரையும் குறைந்தது 4 எழுத்துகள் கொண்ட கடவுச்சொல்லையும் உள்ளிடவும்.',e_net:'சேவையகத்தைத் தொடர்பு கொள்ள முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.',out:'வெளியேறு',li_note:'உங்கள் வருமானம், செலவுகள், கடன்கள், சேமிப்பு இலக்கை அணுகவும் ஒத்திசைக்கவும் எந்தச் சாதனத்திலும் உங்கள் பயனர் பெயருடன் உள்நுழையுங்கள்.',tgt_t:'சேமிப்பு இலக்கு',tgt_l:'ஒவ்வொரு மாதமும் சேமிக்க வேண்டிய தொகை',tgt_none:'இந்த மாத சேமிப்பைக் கண்காணிக்க ஓர் இலக்கை அமைக்கவும்.',tgt_prog:'{t} இலக்கில் {s} சேமிக்கப்பட்டது',tgt_ok:'இலக்கை அடைந்துவிட்டீர்கள்.',tgt_left:'இன்னும் {x} செலவு செய்தாலும் உங்கள் இலக்கை அடையலாம்.',tgt_short:'உங்கள் இலக்கை அடைய {x} குறைவாக உள்ளது.',nt:'மாத இறுதி சரிபார்ப்பு',nb:'செலவு {e}, வருமானம் {i}, இருப்பு {b}'},
+e_cats:'இன்னும் செலவு எதுவும் பதிவாகவில்லை. பிரிவு வாரியாகப் பார்க்க ஒரு செலவைச் சேர்.',e_list:'இன்னும் எதுவும் இல்லை. மேலே முதல் வருமானம் அல்லது செலவைச் சேர்.',e_loans:'இன்னும் கடன்கள் இல்லை. மாதாந்திர செலவில் வட்டியைச் சேர்க்க மேலே ஒன்றைச் சேர்.',bal_for:'{m} மாத இருப்பு',spent:'வருமானத்தில் செலவு',bal:'இருப்பு',inc_in:'{y} வருமானம்',exp_in:'{y} செலவுகள்',saved:'சேமிப்பு',ldesc:'{p} தொகைக்கு {r}% {u}; அதாவது ஆண்டுக்கு {a}% அல்லது மாதத்துக்கு {b}%.',st:'{m} முதல் {n} மாதங்கள்.',sti:'{m} முதல், வட்டி மட்டும்.',pay_m:'மாதத் தவணை',int1:'முதல் மாத வட்டி',int_t:'முழு காலத்தின் மொத்த வட்டி',al_t:'{m} மாத இறுதி சரிபார்ப்பு',al_b:'{i} வருமானத்தில் {e} செலவு செய்துள்ளீர்கள்; மீதம் {b}.',al_top:'மிகப் பெரிய செலவு: {c}, {v}.',al_neg:'இந்த மாதம் வருமானத்தை விட அதிகமாகச் செலவு செய்கிறீர்கள்.',dis:'மூடு',tab_set:'அமைப்புகள்',set_t:'கணக்கு அமைப்புகள்',set_cp:'தற்போதைய கடவுச்சொல்',set_np:'புதிய கடவுச்சொல் (மாற்ற வேண்டாமெனில் காலியாக விடவும்)',set_hint:'எந்த மாற்றத்தையும் உறுதிப்படுத்த தற்போதைய கடவுச்சொல்லை உள்ளிடவும்.',set_save:'மாற்றங்களைச் சேமி',set_ok:'மாற்றங்கள் சேமிக்கப்பட்டன.',set_none:'மாற்ற எதுவும் இல்லை.',set_bad:'தற்போதைய கடவுச்சொல் தவறு.',del_t:'கணக்கை நீக்கு',del_note:'இந்தக் கணக்கும் அதன் அனைத்துப் பதிவுகள், கடன்கள், இலக்குகளும் எல்லாச் சாதனங்களிலிருந்தும் நிரந்தரமாக நீக்கப்படும்.',del_b:'என் கணக்கை நீக்கு',li_t:'உள்நுழை',rg_t:'கணக்கை உருவாக்கு',un:'பயனர் பெயர்',pw:'கடவுச்சொல் (குறைந்தது 4 எழுத்துகள்)',sw_reg:'புதியவரா? கணக்கை உருவாக்கு',sw_li:'ஏற்கனவே கணக்கு உள்ளதா? உள்நுழை',e_bad:'பயனர் பெயர் அல்லது கடவுச்சொல் தவறு.',e_taken:'இந்தப் பயனர் பெயர் ஏற்கனவே எடுக்கப்பட்டுவிட்டது.',e_short:'பயனர் பெயரையும் குறைந்தது 4 எழுத்துகள் கொண்ட கடவுச்சொல்லையும் உள்ளிடவும்.',e_net:'சேவையகத்தைத் தொடர்பு கொள்ள முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.',out:'வெளியேறு',li_note:'உங்கள் வருமானம், செலவுகள், கடன்கள், சேமிப்பு இலக்கை அணுகவும் ஒத்திசைக்கவும் எந்தச் சாதனத்திலும் உங்கள் பயனர் பெயருடன் உள்நுழையுங்கள்.',tgt_t:'சேமிப்பு இலக்கு',tgt_l:'ஒவ்வொரு மாதமும் சேமிக்க வேண்டிய தொகை',tgt_none:'இந்த மாத சேமிப்பைக் கண்காணிக்க ஓர் இலக்கை அமைக்கவும்.',tgt_prog:'{t} இலக்கில் {s} சேமிக்கப்பட்டது',tgt_ok:'இலக்கை அடைந்துவிட்டீர்கள்.',tgt_left:'இன்னும் {x} செலவு செய்தாலும் உங்கள் இலக்கை அடையலாம்.',tgt_short:'உங்கள் இலக்கை அடைய {x} குறைவாக உள்ளது.',nt:'மாத இறுதி சரிபார்ப்பு',nb:'செலவு {e}, வருமானம் {i}, இருப்பு {b}',tab_ai:'AI',ai_dash_t:'AI நிதி நிலை & முன்னறிவிப்பு',ai_chat_t:'AI மேலாளர்',ai_sub:'பதிவுகள், கடன்கள், இலக்குகளைச் சேர்க்க அல்லது ஆலோசனை கேட்க இயல்பாகத் தட்டச்சு செய்யுங்கள் (ஆஃப்லைன்).',ai_ph:'எ.கா: Spent 450 groceries, அல்லது forecast',ai_send:'அனுப்பு',ai_hi:'வணக்கம்! செலவு/வருமானம் சேர்க்க ("Spent 350 groceries", "Salary 50000"), கடன் சேர்க்க ("Loan Car 400000 9% 60 months"), இலக்கு அமைக்க ("Target 15000"), அல்லது பட்ஜெட் சுருக்கம் கேட்கலாம்.',ai_score:'நிதி மதிப்பெண்',ai_great:'சிறப்பு',ai_ok:'சீரானது',ai_low:'கவனம் தேவை',ai_proj:'மாத இறுதி கணிப்பு',ai_daily:'தினசரி செலவு வேகம்',ai_safe:'பாதுகாப்பான தினசரி செலவு',ai_added:'சேர்க்கப்பட்டது ({ty}): {c} {a} ({d}). மாத இருப்பு: {b}.',ai_ladded:'கடன் "{n}" சேர்க்கப்பட்டது: {p}, {r}% ({m}/மாதம்).',ai_tset:'மாதாந்திர சேமிப்பு இலக்கு {t} ஆக மாற்றப்பட்டது.',ai_undone:'கடைசி பதிவு நீக்கப்பட்டது: {c} ({a}).',ai_noundo:'நீக்கப் பதிவுகள் எதுவுமில்லை.',ai_help:'முயற்சிக்கவும்:\n• "Spent 450 on groceries"\n• "Salary 50000"\n• "Loan Home 20L 8.5% 240 months"\n• "Set target 15000"\n• "Summary" / "Forecast" / "Advice" / "Loans" / "Undo"',ai_c_sum:'சுருக்கம்',ai_c_for:'முன்னறிவிப்பு',ai_c_adv:'பட்ஜெட் ஆலோசனை',ai_c_ln:'கடன் அறிக்கை',ai_c_un:'கடைசியை நீக்கு',ai_spike:'{c} செலவு கடந்த மாதத்தை விட {p}% அதிகம் ({prev} -> {cur}).',ai_emi_hi:'கடன் தவணைகள் இந்த மாத வருமானத்தில் {p}% எடுத்துக்கொள்கின்றன.',ai_on_track:'{m} மாத இறுதியில் {b} சேமிக்க வாய்ப்புள்ளது.'},
 hi:{tab_month:'महीना',tab_year:'साल',tab_loans:'कर्ज़',add_t:'आय या खर्च जोड़ें',type:'प्रकार',inc:'आय',exp:'खर्च',exps:'खर्च',cat:'श्रेणी',amt:'राशि',date:'तारीख़',note:'टिप्पणी (वैकल्पिक)',add:'प्रविष्टि जोड़ें',cats_t:'पैसा कहाँ गया',list_t:'इस महीने की प्रविष्टियाँ',rem_t:'महीने के अंत की याद दिलाना',rem_c:'हर महीने के आख़िरी 3 दिनों में मुझे मेरे खर्च याद दिलाएँ',prev:'याद दिलाना देखें',perm:'डिवाइस अलर्ट चालू करें',pmsg:'महीने के आख़िरी 3 दिनों में यह पेज खुला हो तो डिवाइस अलर्ट दिखेंगे।',pon:'डिवाइस अलर्ट चालू हैं। महीने के आख़िरी 3 दिनों में यह पेज खुला हो तो दिखेंगे।',pno:'अनुमति नहीं मिली। पेज के अंदर का रिमाइंडर फिर भी काम करेगा।',pna:'यहाँ डिवाइस अलर्ट उपलब्ध नहीं हैं। पेज के अंदर का रिमाइंडर फिर भी काम करेगा।',year_t:'साल का सारांश',ycats_t:'साल भर पैसा कहाँ गया',loan_t:'कर्ज़ जोड़ें',lname:'नाम',lph:'होम लोन',lp:'ली गई राशि',lr:'ब्याज दर (%)',lu:'दर',pa:'प्रति वर्ष',pm:'प्रति माह',lt:'चुकाने के महीने (वैकल्पिक)',ls:'पहली किस्त का महीना',lhint:'महीने खाली छोड़ने पर सिर्फ़ ब्याज गिना जाएगा। महीने भरने पर मासिक किस्त (EMI) निकलेगी।',ladd:'कर्ज़ जोड़ें',lnote:'कर्ज़ की किस्तें हर महीने अपने आप खर्च में जुड़ जाती हैं।',
 c_Salary:'वेतन',c_Business:'व्यवसाय','c_Rent received':'मिला किराया','c_Other income':'अन्य आय',c_Groceries:'किराना',c_Rent:'किराया',c_Utilities:'बिजली-पानी आदि',c_Transport:'यातायात',c_Education:'शिक्षा',c_Health:'स्वास्थ्य','c_Eating out':'बाहर खाना',c_Shopping:'खरीदारी',c_Other:'अन्य','c_Loan payments':'कर्ज़ की किस्तें',
-e_cats:'अभी कोई खर्च दर्ज नहीं है। बँटवारा देखने के लिए खर्च जोड़ें।',e_list:'अभी कुछ नहीं है। ऊपर अपनी पहली आय या खर्च जोड़ें।',e_loans:'अभी कोई कर्ज़ नहीं है। मासिक खर्च में ब्याज जोड़ने के लिए ऊपर एक जोड़ें।',bal_for:'{m} की शेष राशि',spent:'आय का खर्च',bal:'शेष',inc_in:'{y} की आय',exp_in:'{y} के खर्च',saved:'बचत',ldesc:'{p} पर {r}% {u}, यानी {a}% प्रति वर्ष या {b}% प्रति माह।',st:'{m} से शुरू, {n} महीनों के लिए।',sti:'{m} से शुरू, सिर्फ़ ब्याज।',pay_m:'हर महीने की किस्त',int1:'पहले महीने का ब्याज',int_t:'पूरी अवधि का कुल ब्याज',al_t:'{m} के अंत की जाँच',al_b:'आपने {i} की आय में से {e} खर्च किए हैं, शेष {b}।',al_top:'सबसे बड़ा खर्च: {c}, {v}।',al_neg:'इस महीने आप कमाई से ज़्यादा खर्च कर रहे हैं।',dis:'बंद करें',tab_set:'सेटिंग्स',set_t:'खाता सेटिंग्स',set_cp:'मौजूदा पासवर्ड',set_np:'नया पासवर्ड (न बदलना हो तो खाली छोड़ें)',set_hint:'कोई भी बदलाव पक्का करने के लिए अपना मौजूदा पासवर्ड डालें।',set_save:'बदलाव सहेजें',set_ok:'बदलाव सहेज लिए गए।',set_none:'बदलने के लिए कुछ नहीं है।',set_bad:'मौजूदा पासवर्ड ग़लत है।',del_t:'खाता हटाएँ',del_note:'यह इस खाते और उसकी सभी प्रविष्टियों, कर्ज़ों और लक्ष्यों को आपके सभी डिवाइस से हमेशा के लिए हटा देगा।',del_b:'मेरा खाता हटाएँ',li_t:'साइन इन करें',rg_t:'खाता बनाएँ',un:'उपयोगकर्ता नाम',pw:'पासवर्ड (कम से कम 4 अक्षर)',sw_reg:'नए हैं? खाता बनाएँ',sw_li:'पहले से खाता है? साइन इन करें',e_bad:'उपयोगकर्ता नाम या पासवर्ड ग़लत है।',e_taken:'यह उपयोगकर्ता नाम पहले से लिया जा चुका है।',e_short:'उपयोगकर्ता नाम और कम से कम 4 अक्षर का पासवर्ड दर्ज करें।',e_net:'सर्वर से संपर्क नहीं हो सका। इंटरनेट कनेक्शन जांचें और फिर प्रयास करें।',out:'साइन आउट',li_note:'अपनी आय, खर्च, कर्ज़ और बचत लक्ष्य को किसी भी डिवाइस पर सिंक करने और देखने के लिए अपने उपयोगकर्ता नाम से साइन इन करें।',tgt_t:'बचत लक्ष्य',tgt_l:'हर महीने बचाने की राशि',tgt_none:'इस महीने की बचत पर नज़र रखने के लिए लक्ष्य तय करें।',tgt_prog:'{t} के लक्ष्य में से {s} बचे',tgt_ok:'लक्ष्य पूरा हो गया।',tgt_left:'आप {x} और खर्च कर सकते हैं और फिर भी लक्ष्य पूरा होगा।',tgt_short:'आप लक्ष्य से {x} पीछे हैं।',nt:'महीने के अंत की जाँच',nb:'खर्च {e}, आय {i}, शेष {b}'},
+e_cats:'अभी कोई खर्च दर्ज नहीं है। बँटवारा देखने के लिए खर्च जोड़ें।',e_list:'अभी कुछ नहीं है। ऊपर अपनी पहली आय या खर्च जोड़ें।',e_loans:'अभी कोई कर्ज़ नहीं है। मासिक खर्च में ब्याज जोड़ने के लिए ऊपर एक जोड़ें।',bal_for:'{m} की शेष राशि',spent:'आय का खर्च',bal:'शेष',inc_in:'{y} की आय',exp_in:'{y} के खर्च',saved:'बचत',ldesc:'{p} पर {r}% {u}, यानी {a}% प्रति वर्ष या {b}% प्रति माह।',st:'{m} से शुरू, {n} महीनों के लिए।',sti:'{m} से शुरू, सिर्फ़ ब्याज।',pay_m:'हर महीने की किस्त',int1:'पहले महीने का ब्याज',int_t:'पूरी अवधि का कुल ब्याज',al_t:'{m} के अंत की जाँच',al_b:'आपने {i} की आय में से {e} खर्च किए हैं, शेष {b}।',al_top:'सबसे बड़ा खर्च: {c}, {v}।',al_neg:'इस महीने आप कमाई से ज़्यादा खर्च कर रहे हैं।',dis:'बंद करें',tab_set:'सेटिंग्स',set_t:'खाता सेटिंग्स',set_cp:'मौजूदा पासवर्ड',set_np:'नया पासवर्ड (न बदलना हो तो खाली छोड़ें)',set_hint:'कोई भी बदलाव पक्का करने के लिए अपना मौजूदा पासवर्ड डालें।',set_save:'बदलाव सहेजें',set_ok:'बदलाव सहेज लिए गए।',set_none:'बदलने के लिए कुछ नहीं है।',set_bad:'मौजूदा पासवर्ड ग़लत है।',del_t:'खाता हटाएँ',del_note:'यह इस खाते और उसकी सभी प्रविष्टियों, कर्ज़ों और लक्ष्यों को आपके सभी डिवाइस से हमेशा के लिए हटा देगा।',del_b:'मेरा खाता हटाएँ',li_t:'साइन इन करें',rg_t:'खाता बनाएँ',un:'उपयोगकर्ता नाम',pw:'पासवर्ड (कम से कम 4 अक्षर)',sw_reg:'नए हैं? खाता बनाएँ',sw_li:'पहले से खाता है? साइन इन करें',e_bad:'उपयोगकर्ता नाम या पासवर्ड ग़लत है।',e_taken:'यह उपयोगकर्ता नाम पहले से लिया जा चुका है।',e_short:'उपयोगकर्ता नाम और कम से कम 4 अक्षर का पासवर्ड दर्ज करें।',e_net:'सर्वर से संपर्क नहीं हो सका। इंटरनेट कनेक्शन जांचें और फिर प्रयास करें।',out:'साइन आउट',li_note:'अपनी आय, खर्च, कर्ज़ और बचत लक्ष्य को किसी भी डिवाइस पर सिंक करने और देखने के लिए अपने उपयोगकर्ता नाम से साइन इन करें।',tgt_t:'बचत लक्ष्य',tgt_l:'हर महीने बचाने की राशि',tgt_none:'इस महीने की बचत पर नज़र रखने के लिए लक्ष्य तय करें।',tgt_prog:'{t} के लक्ष्य में से {s} बचे',tgt_ok:'लक्ष्य पूरा हो गया।',tgt_left:'आप {x} और खर्च कर सकते हैं और फिर भी लक्ष्य पूरा होगा।',tgt_short:'आप लक्ष्य से {x} पीछे हैं।',nt:'महीने के अंत की जाँच',nb:'खर्च {e}, आय {i}, शेष {b}',tab_ai:'AI',ai_dash_t:'AI वित्तीय स्वास्थ्य और अनुमान',ai_chat_t:'AI प्रबंधक',ai_sub:'खर्च/आय, कर्ज़ या लक्ष्य जोड़ने और बजट सलाह पाने के लिए सरल भाषा में लिखें (ऑफ़लाइन)।',ai_ph:'जैसे: Spent 450 groceries, या forecast',ai_send:'भेजें',ai_hi:'नमस्ते! मैं खर्च/आय जोड़ सकता हूँ ("Spent 350 groceries", "Salary 50000"), कर्ज़ जोड़ सकता हूँ ("Loan Car 400000 9% 60 months"), लक्ष्य तय कर सकता हूँ ("Target 15000"), या बजट विश्लेषण दे सकता हूँ।',ai_score:'वित्तीय स्कोर',ai_great:'बेहतरीन',ai_ok:'संतुलित',ai_low:'ध्यान दें',ai_proj:'महीने के अंत का अनुमान',ai_daily:'दैनिक खर्च गति',ai_safe:'सुरक्षित दैनिक खर्च',ai_added:'जोड़ा गया ({ty}): {c} {a} ({d})। महीने का शेष: {b}।',ai_ladded:'कर्ज़ "{n}" जोड़ा गया: {p}, {r}% ({m}/माह)।',ai_tset:'मासिक बचत लक्ष्य {t} तय किया गया।',ai_undone:'आख़िरी प्रविष्टि हटाई गई: {c} ({a})।',ai_noundo:'हटाने के लिए कोई प्रविष्टि नहीं है।',ai_help:'उदाहरण:\n• "Spent 450 on groceries"\n• "Salary 50000"\n• "Loan Home 20L 8.5% 240 months"\n• "Set target 15000"\n• "Summary" / "Forecast" / "Advice" / "Loans" / "Undo"',ai_c_sum:'सारांश',ai_c_for:'अनुमान',ai_c_adv:'बजट सलाह',ai_c_ln:'कर्ज़ रिपोर्ट',ai_c_un:'आख़िरी हटाएँ',ai_spike:'{c} खर्च पिछले महीने से {p}% ज़्यादा है ({prev} -> {cur})।',ai_emi_hi:'कर्ज़ किस्तें इस महीने की आय का {p}% ले रही हैं।',ai_on_track:'{m} के अंत तक {b} बचने का अनुमान है।'},
 es:{tab_month:'Mes',tab_year:'Año',tab_loans:'Préstamos',add_t:'Añadir ingreso o gasto',type:'Tipo',inc:'Ingreso',exp:'Gasto',exps:'Gastos',cat:'Categoría',amt:'Importe',date:'Fecha',note:'Nota (opcional)',add:'Añadir',cats_t:'En qué se fue el dinero',list_t:'Movimientos del mes',rem_t:'Recordatorio de fin de mes',rem_c:'Recordarme mis gastos en los últimos 3 días de cada mes',prev:'Ver recordatorio',perm:'Activar avisos del dispositivo',pmsg:'Los avisos aparecen si esta página está abierta en los últimos 3 días del mes.',pon:'Avisos activados. Aparecen si esta página está abierta en los últimos 3 días del mes.',pno:'No se concedió el permiso. El recordatorio dentro de la página sigue funcionando.',pna:'Los avisos del dispositivo no están disponibles aquí. El recordatorio dentro de la página sigue funcionando.',year_t:'Resumen del año',ycats_t:'En qué se fue el año',loan_t:'Añadir un préstamo',lname:'Nombre',lph:'Hipoteca',lp:'Importe prestado',lr:'Tipo de interés (%)',lu:'El tipo es',pa:'Anual',pm:'Mensual',lt:'Meses para pagar (opcional)',ls:'Mes de la primera cuota',lhint:'Si dejas los meses vacíos, solo se cuentan los intereses. Con meses, la cuota mensual es una cuota fija (EMI).',ladd:'Añadir préstamo',lnote:'Las cuotas se suman a los gastos automáticamente en cada mes que corresponden.',
 c_Salary:'Salario',c_Business:'Negocio','c_Rent received':'Alquiler cobrado','c_Other income':'Otros ingresos',c_Groceries:'Supermercado',c_Rent:'Alquiler',c_Utilities:'Suministros',c_Transport:'Transporte',c_Education:'Educación',c_Health:'Salud','c_Eating out':'Restaurantes',c_Shopping:'Compras',c_Other:'Otros','c_Loan payments':'Cuotas de préstamos',
-e_cats:'Aún no hay gastos. Añade uno para ver el reparto.',e_list:'Aún no hay nada. Añade arriba tu primer ingreso o gasto.',e_loans:'Aún no hay préstamos. Añade uno arriba para incluir sus intereses en los gastos mensuales.',bal_for:'Saldo de {m}',spent:'Gastado del ingreso',bal:'Saldo',inc_in:'Ingresos de {y}',exp_in:'Gastos de {y}',saved:'Ahorrado',ldesc:'{p} al {r}% {u}, es decir {a}% anual o {b}% mensual.',st:'Empieza en {m} y dura {n} meses.',sti:'Empieza en {m}, solo intereses.',pay_m:'Cuota mensual',int1:'Intereses del primer mes',int_t:'Intereses totales del plazo',al_t:'Revisión de fin de mes de {m}',al_b:'Has gastado {e} frente a unos ingresos de {i}; quedan {b}.',al_top:'Mayor gasto: {c}, {v}.',al_neg:'Este mes gastas más de lo que ganas.',dis:'Cerrar',tab_set:'Ajustes',set_t:'Ajustes de la cuenta',set_cp:'Contraseña actual',set_np:'Nueva contraseña (vacío para conservar)',set_hint:'Escribe tu contraseña actual para confirmar cualquier cambio.',set_save:'Guardar cambios',set_ok:'Cambios guardados.',set_none:'No hay nada que cambiar.',set_bad:'La contraseña actual es incorrecta.',del_t:'Eliminar cuenta',del_note:'Esto elimina de forma permanente esta cuenta y todos sus movimientos, préstamos y metas en todos tus dispositivos.',del_b:'Eliminar mi cuenta',li_t:'Iniciar sesión',rg_t:'Crear cuenta',un:'Usuario',pw:'Contraseña (mínimo 4 caracteres)',sw_reg:'¿Nuevo aquí? Crea una cuenta',sw_li:'¿Ya tienes cuenta? Inicia sesión',e_bad:'Usuario o contraseña incorrectos.',e_taken:'Ese usuario ya existe.',e_short:'Escribe un usuario y una contraseña de al menos 4 caracteres.',e_net:'No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.',out:'Cerrar sesión',li_note:'Inicia sesión con tu usuario en cualquier dispositivo para acceder y sincronizar tus ingresos, gastos, préstamos y meta de ahorro.',tgt_t:'Meta de ahorro',tgt_l:'Importe a ahorrar cada mes',tgt_none:'Fija una meta para seguir tu ahorro de este mes.',tgt_prog:'Ahorrado {s} de {t}',tgt_ok:'Meta alcanzada.',tgt_left:'Puedes gastar {x} más y aun así alcanzar tu meta.',tgt_short:'Te faltan {x} para tu meta.',nt:'Revisión de fin de mes',nb:'Gastos {e}, ingresos {i}, saldo {b}'}};
+e_cats:'Aún no hay gastos. Añade uno para ver el reparto.',e_list:'Aún no hay nada. Añade arriba tu primer ingreso o gasto.',e_loans:'Aún no hay préstamos. Añade uno arriba para incluir sus intereses en los gastos mensuales.',bal_for:'Saldo de {m}',spent:'Gastado del ingreso',bal:'Saldo',inc_in:'Ingresos de {y}',exp_in:'Gastos de {y}',saved:'Ahorrado',ldesc:'{p} al {r}% {u}, es decir {a}% anual o {b}% mensual.',st:'Empieza en {m} y dura {n} meses.',sti:'Empieza en {m}, solo intereses.',pay_m:'Cuota mensual',int1:'Intereses del primer mes',int_t:'Intereses totales del plazo',al_t:'Revisión de fin de mes de {m}',al_b:'Has gastado {e} frente a unos ingresos de {i}; quedan {b}.',al_top:'Mayor gasto: {c}, {v}.',al_neg:'Este mes gastas más de lo que ganas.',dis:'Cerrar',tab_set:'Ajustes',set_t:'Ajustes de la cuenta',set_cp:'Contraseña actual',set_np:'Nueva contraseña (vacío para conservar)',set_hint:'Escribe tu contraseña actual para confirmar cualquier cambio.',set_save:'Guardar cambios',set_ok:'Cambios guardados.',set_none:'No hay nada que cambiar.',set_bad:'La contraseña actual es incorrecta.',del_t:'Eliminar cuenta',del_note:'Esto elimina de forma permanente esta cuenta y todos sus movimientos, préstamos y metas en todos tus dispositivos.',del_b:'Eliminar mi cuenta',li_t:'Iniciar sesión',rg_t:'Crear cuenta',un:'Usuario',pw:'Contraseña (mínimo 4 caracteres)',sw_reg:'¿Nuevo aquí? Crea una cuenta',sw_li:'¿Ya tienes cuenta? Inicia sesión',e_bad:'Usuario o contraseña incorrectos.',e_taken:'Ese usuario ya existe.',e_short:'Escribe un usuario y una contraseña de al menos 4 caracteres.',e_net:'No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.',out:'Cerrar sesión',li_note:'Inicia sesión con tu usuario en cualquier dispositivo para acceder y sincronizar tus ingresos, gastos, préstamos y meta de ahorro.',tgt_t:'Meta de ahorro',tgt_l:'Importe a ahorrar cada mes',tgt_none:'Fija una meta para seguir tu ahorro de este mes.',tgt_prog:'Ahorrado {s} de {t}',tgt_ok:'Meta alcanzada.',tgt_left:'Puedes gastar {x} más y aun así alcanzar tu meta.',tgt_short:'Te faltan {x} para tu meta.',nt:'Revisión de fin de mes',nb:'Gastos {e}, ingresos {i}, saldo {b}',tab_ai:'IA',ai_dash_t:'Salud financiera y previsión IA',ai_chat_t:'Gestor IA',ai_sub:'Escribe comandos naturales para registrar movimientos, préstamos/metas o pedir análisis sin conexión.',ai_ph:'Ej: Spent 450 on groceries, o forecast',ai_send:'Enviar',ai_hi:'¡Hola! Puedo registrar gastos o ingresos ("Spent 350 groceries", "Salary 50000"), añadir préstamos ("Loan Car 400000 9% 60 months"), fijar metas ("Target 15000"), deshacer o analizar tu presupuesto.',ai_score:'Puntuación',ai_great:'Saludable',ai_ok:'Estable',ai_low:'Requiere atención',ai_proj:'Previsión fin de mes',ai_daily:'Ritmo diario de gasto',ai_safe:'Gasto diario seguro',ai_added:'Añadido ({ty}): {c} {a} ({d}). Saldo del mes: {b}.',ai_ladded:'Préstamo "{n}" añadido: {p} al {r}% ({m}/mes).',ai_tset:'Meta de ahorro mensual actualizada a {t}.',ai_undone:'Último movimiento eliminado: {c} ({a}).',ai_noundo:'No hay movimientos para deshacer.',ai_help:'Prueba:\n• "Spent 450 on groceries"\n• "Salary 50000"\n• "Loan Home 20L 8.5% 240 months"\n• "Set target 15000"\n• "Summary" / "Forecast" / "Advice" / "Loans" / "Undo"',ai_c_sum:'Resumen',ai_c_for:'Previsión',ai_c_adv:'Consejos',ai_c_ln:'Préstamos',ai_c_un:'Deshacer',ai_spike:'El gasto en {c} subió un {p}% respecto al mes pasado ({prev} -> {cur}).',ai_emi_hi:'Las cuotas de préstamos ocupan el {p}% de tus ingresos este mes.',ai_on_track:'En camino de cerrar {m} con {b} ahorrados.'}};
 const LOC={en:'en',ta:'ta-IN',hi:'hi-IN',es:'es'};
 const $=s=>$$(s)[0],$$=s=>document.querySelectorAll(s),pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -176,6 +197,7 @@ function render(){
  $('#ycats').innerHTML=catBars(yc);
  $('#loans').innerHTML=S.loans.length?S.loans.map(l=>{const r=mr(l),p=pay(l);
   return `<div class="card"><div class="row" style="border:0;padding:0"><b>${esc(l.name)}</b><button class="x" data-l="${l.id}" aria-label="×">✕</button></div><p class="mut" style="margin:6px 0 12px">${t('ldesc',{p:fmt(l.principal),r:l.rate,u:t(l.unit==='year'?'pa':'pm').toLowerCase(),a:(r*1200).toFixed(2),b:(r*100).toFixed(2)})}<br>${l.tenure?t('st',{m:mname(l.start),n:l.tenure}):t('sti',{m:mname(l.start)})}</p><div class="grid"><div><span class="k">${t('pay_m')}</span><span class="kv">${fmt2(p)}</span></div><div><span class="k">${t('int1')}</span><span class="kv">${fmt2(l.principal*r)}</span></div>${l.tenure?`<div><span class="k">${t('int_t')}</span><span class="kv">${fmt2(p*l.tenure-l.principal)}</span></div>`:''}</div></div>`}).join(''):`<p class="mut">${t('e_loans')}</p>`;
+ renderAI();
 }
 function tgtLine(s){const g=S.target||0,v=s.bal;return v>=g?t('tgt_ok')+(v>g?' '+t('tgt_left',{x:fmt(v-g)}):''):t('tgt_short',{x:fmt(g-v)})}
 function alertBox(force){
@@ -319,23 +341,194 @@ function devNotify(){
  try{if(S.notify&&daysLeft<=2&&S.last!==cm&&window.Notification&&Notification.permission==='granted'){const s=stats(cm);
   new Notification(t('nt'),{body:t('nb',{e:fmt(s.exp),i:fmt(s.inc),b:fmt(s.bal)})});S.last=cm;save();enqueue({op:'patchAcc',v:{last_notified:S.last}})}}catch(e){}
 }
+let manualCat=false,aiMsgs=[];
+const AI_KW={
+ exp:[
+  ['Groceries',['grocer','supermarket','veggie','vegetable','fruit','milk','bread','rice','provision','mart','kirana','dmart','bigbasket','blinkit','zepto','instamart','மளிகை','பால்','காய்கறி','किराना','दूध','सब्जी','supermercado','mercado','fruta']],
+  ['Rent',['rent','lease','landlord','house rent','room rent','pg ','hostel','வாடகை','किराया','alquiler']],
+  ['Utilities',['electric','electricity','power','eb bill','water','gas','lpg','cylinder','wifi','broadband','internet','recharge','mobile bill','phone bill','utility','utilities','மின்','தண்ணீர்','இணையம்','बिजली','पानी','गैस','रिचार्ज','luz','agua','suministro']],
+  ['Transport',['uber','ola','rapido','taxi','cab','auto','bus','train','metro','flight','fuel','petrol','diesel','parking','toll','ticket','commute','transport','போக்குவரத்து','பெட்ரோல்','பேருந்து','यातायात','पेट्रोल','बसों','transporte','gasolina','metro']],
+  ['Education',['school','college','tuition','fee','fees','book','books','course','exam','class','coaching','education','கல்வி','பள்ளி','புத்தகம்','शिक्षा','स्कूल','फीस','किताब','educación','colegio','curso']],
+  ['Health',['doctor','hospital','clinic','pharmacy','medical','medicine','tablet','dentist','lab','test','scan','health','insurance','மருத்துவ','மருந்து','स्वास्थ्य','दवा','डॉक्टर','अस्पताल','salud','médico','farmacia']],
+  ['Eating out',['dinner','lunch','breakfast','coffee','tea','cafe','restaurant','hotel','pizza','burger','biryani','swiggy','zomato','snack','food','ice cream','சாப்பாடு','உணவு','டீ','காபி','खाना','चाय','कॉफी','restaurante','comida','café']],
+  ['Shopping',['shop','shopping','amazon','flipkart','myntra','clothes','shirt','shoe','shoes','dress','gift','electronics','phone','laptop','mall','ஷாப்பிங்','துணி','खरीदारी','कपड़े','compras','ropa']]
+ ],
+ inc:[
+  ['Salary',['salary','payroll','paycheck','wages','stipend','bonus','சம்பளம்','वेतन','तनख्वाह','salario','nómina']],
+  ['Business',['business','client','invoice','freelance','project','sales','profit','shop','வணிகம்','வியாபாரம்','व्यवसाय','व्यापार','negocio','factura']],
+  ['Rent received',['rent received','tenant','rental income','வாடகை பெற்ற','किराया मिला','alquiler cobrado']],
+  ['Other income',['refund','cashback','interest','dividend','gift','award','income','earned','received','வருமானம்','आय','ingreso','cobré']]
+ ]
+};
+function aiGuessCat(text,forceType){
+ const low=String(text||'').toLowerCase();
+ if(!low.trim())return null;
+ const types=forceType?[forceType]:['inc','exp'];
+ for(const ty of types){
+  for(const [cat,words] of AI_KW[ty]){
+   for(const w of words){if(low.includes(w))return{type:ty,cat}}
+  }
+ }
+ return null;
+}
+function aiPrevMonth(m){const y=+m.slice(0,4),mo=+m.slice(5,7);return mo===1?(y-1)+'-12':y+'-'+pad(mo-1)}
+function aiInsights(m){
+ const s=stats(m),pm=stats(aiPrevMonth(m));
+ const dim=new Date(+m.slice(0,4),+m.slice(5,7),0).getDate();
+ const elapsed=m===cm?Math.max(1,now.getDate()):(m<cm?dim:1);
+ const remDays=m===cm?Math.max(1,daysLeft+1):(m<cm?0:dim);
+ const emi=s.cats['Loan payments']||0;
+ const nonLoanExp=Math.max(0,s.exp-emi);
+ const dailyPace=nonLoanExp/elapsed;
+ const projExp=m===cm?emi+dailyPace*dim:s.exp;
+ const projBal=s.inc-projExp;
+ const tg=S.target||0;
+ const safeTotal=Math.max(0,s.inc-tg-s.exp);
+ const safeDaily=remDays>0?safeTotal/remDays:0;
+ let score=50;
+ if(s.inc>0){
+  const sr=(s.inc-s.exp)/s.inc;
+  score+=Math.max(-35,Math.min(35,Math.round(sr*100)));
+  if(tg>0&&s.bal>=tg)score+=15;else if(tg>0&&projBal>=tg)score+=8;
+  if(emi/s.inc>0.4)score-=12;
+ }else if(s.exp>0)score=20;
+ score=Math.max(0,Math.min(100,score));
+ const tips=[];
+ if(s.bal<0)tips.push(t('al_neg'));
+ if(tg>0)tips.push(tgtLine(s));
+ if(s.inc>0&&emi/s.inc>0.35)tips.push(t('ai_emi_hi',{p:Math.round(emi/s.inc*100)}));
+ const top=Object.entries(s.cats).sort((a,b)=>b[1]-a[1])[0];
+ if(top)tips.push(t('al_top',{c:tc(top[0]),v:fmt(top[1])}));
+ for(const [k,v] of Object.entries(s.cats)){
+  if(k==='Loan payments')continue;
+  const pv=pm.cats[k]||0;
+  if(pv>0&&v>pv*1.25&&v-pv>100){
+   tips.push(t('ai_spike',{c:tc(k),p:Math.round((v-pv)/pv*100),prev:fmt(pv),cur:fmt(v)}));
+   break;
+  }
+ }
+ if(m===cm&&projBal>0)tips.push(t('ai_on_track',{m:mname(m),b:fmt(projBal)}));
+ return{s,score,dailyPace,projBal,safeDaily,emi,tips};
+}
+function renderAI(){
+ const dash=$('#ai_dash'),chips=$('#ai_chips'),log=$('#ai_log');
+ if(!dash)return;
+ const ins=aiInsights(ym);
+ const label=ins.score>=75?t('ai_great'):ins.score>=45?t('ai_ok'):t('ai_low');
+ const col=ins.score>=75?'var(--inc)':ins.score>=45?'var(--acc)':'var(--exp)';
+ dash.innerHTML=`<div class="row" style="padding:0;border:0;margin-bottom:8px"><b>${t('ai_score')}: ${ins.score}/100</b><span class="pill" style="color:${col}">${esc(label)}</span></div>`
+  +`<div class="bar"><i style="width:${ins.score}%;background:${col}"></i></div>`
+  +`<div class="grid" style="margin-top:14px"><div><span class="k">${t('ai_proj')}</span><span class="kv ${ins.projBal<0?'exp':'inc'}">${fmt(ins.projBal)}</span></div>`
+  +`<div><span class="k">${t('ai_daily')}</span><span class="kv">${fmt(ins.dailyPace)}</span></div>`
+  +`<div><span class="k">${t('ai_safe')}</span><span class="kv">${fmt(ins.safeDaily)}</span></div></div>`
+  +(ins.tips.length?'<ul style="margin:12px 0 0;padding-left:18px;font-size:14px">'+ins.tips.map(x=>`<li style="margin-bottom:4px">${esc(x)}</li>`).join('')+'</ul>':'');
+ const cdefs=[['summary',t('ai_c_sum')],['forecast',t('ai_c_for')],['advice',t('ai_c_adv')],['loans',t('ai_c_ln')],['undo',t('ai_c_un')]];
+ chips.innerHTML=cdefs.map(([q,lbl])=>`<button type="button" class="chip" data-aiq="${q}">${esc(lbl)}</button>`).join('');
+ if(!aiMsgs.length)aiMsgs=[{r:'b',txt:t('ai_hi')}];
+ log.innerHTML=aiMsgs.map(m=>`<div class="msg ${m.r}">${esc(m.txt)}</div>`).join('');
+ log.scrollTop=log.scrollHeight;
+}
+function aiParseNum(tok){
+ const m=String(tok).replace(/,/g,'').match(/^(\d+(?:\.\d+)?)(k|l|lakh|lakhs)?$/i);
+ if(!m)return NaN;
+ let v=parseFloat(m[1]);
+ if(m[2]){const u=m[2].toLowerCase();v*=u==='k'?1000:100000}
+ return v;
+}
+function aiFindNums(txt){
+ const out=[],re=/(?:^|[\s₹$€£])(\d[\d,]*(?:\.\d+)?(?:k|lakh|lakhs|l)?)(%?)/gi;
+ let m;while((m=re.exec(txt))!==null){const v=aiParseNum(m[1]);if(v>0)out.push({v,pct:m[2]==='%',raw:m[0].trim()})}
+ return out;
+}
+function aiRun(raw){
+ const q=String(raw||'').trim();
+ if(!q)return;
+ aiMsgs.push({r:'u',txt:q});
+ const low=q.toLowerCase();
+ let reply='';
+ const ins=aiInsights(ym);
+ if(/\b(help|commands|what can)\b|உதவி|मदद|ayuda/.test(low)){
+  reply=t('ai_help');
+ }else if(/\b(undo|revert)\b|delete last|remove last|செயல்தவிர்|पूर्ववत|हटा|deshacer/.test(low)){
+  if(!S.tx.length){reply=t('ai_noundo')}
+  else{
+   const last=S.tx.pop();
+   redo();enqueue({op:'delTx',id:last.id});
+   reply=t('ai_undone',{c:tc(last.cat),a:fmt(last.amt)});
+  }
+ }else if(/\b(target|goal)\b|இலக்கு|लक्ष्य|meta/.test(low)&&aiFindNums(q).some(n=>!n.pct)){
+  const n=aiFindNums(q).find(x=>!x.pct);
+  S.target=Math.max(0,n.v);redo();enqueue({op:'patchAcc',v:{target:S.target}});
+  reply=t('ai_tset',{t:fmt(S.target)});
+ }else if(/\b(loan|emi|mortgage)\b|கடன்|कर्ज़|préstamo|hipoteca/.test(low)&&aiFindNums(q).filter(x=>!x.pct).length>=1&&/\d+(\.\d+)?\s*%/.test(q)){
+  const nums=aiFindNums(q);
+  const pct=nums.find(x=>x.pct);
+  const nonPct=nums.filter(x=>!x.pct);
+  const principal=nonPct[0]?nonPct[0].v:0;
+  let tenure=0;
+  const tm=q.match(/(\d+)\s*(months?|mos?|m\b|years?|yrs?|y\b)/i);
+  if(tm)tenure=Math.max(0,Math.floor(+tm[1]*(/^y/i.test(tm[2])?12:1)));
+  else if(nonPct[1])tenure=Math.max(0,Math.floor(nonPct[1].v));
+  const unit=/\b(per month|pm|monthly|month)\b|மாத|माह|mensual/i.test(q)&&!/\b(months?|mos?)\b/i.test(q.replace(/per month/i,''))?'month':'year';
+  const nameRaw=q.replace(/\b(add|new|loan|emi|at|for|per|annum|year|years|month|months|pm|pa)\b/gi,'').replace(/[\d.,]+%?\s*(k|lakh|lakhs|l)?/gi,'').trim();
+  const ln={id:nextId(),name:nameRaw||t('lph'),principal,rate:pct.v,unit,tenure,start:cm};
+  S.loans.push(ln);redo();enqueue({op:'addLoan',v:ln});
+  reply=t('ai_ladded',{n:ln.name,p:fmt(ln.principal),r:ln.rate,m:fmt2(pay(ln))});
+ }else if(/\b(forecast|predict|projection|safe)\b|முன்னறிவிப்பு|अनुमान|previsión/.test(low)){
+  reply=`${mname(ym)}\n• ${t('ai_proj')}: ${fmt(ins.projBal)}\n• ${t('ai_daily')}: ${fmt(ins.dailyPace)}\n• ${t('ai_safe')}: ${fmt(ins.safeDaily)}`+(ins.tips[0]?`\n• ${ins.tips[0]}`:'');
+ }else if(/\b(summary|status|balance|report)\b|how much|சுருக்கம்|सारांश|resumen/.test(low)){
+  const s=ins.s,top=Object.entries(s.cats).sort((a,b)=>b[1]-a[1])[0];
+  reply=`${mname(ym)}\n• ${t('inc')}: ${fmt(s.inc)}\n• ${t('exps')}: ${fmt(s.exp)}\n• ${t('bal')}: ${fmt(s.bal)}`+(top?`\n• ${t('al_top',{c:tc(top[0]),v:fmt(top[1])})}`:'')+(S.target>0?`\n• ${tgtLine(s)}`:'');
+ }else if(/\b(advice|tips|budget|health|score|top|biggest)\b|ஆலோசனை|सलाह|consejo/.test(low)){
+  reply=`${t('ai_score')}: ${ins.score}/100\n`+(ins.tips.length?ins.tips.map(x=>'• '+x).join('\n'):t('e_cats'));
+ }else if(/\b(loan|loans|emi)\b|கடன்|कर्ज़|préstamo/.test(low)){
+  reply=S.loans.length?S.loans.map(l=>`• ${l.name}: ${fmt2(pay(l))}/mo (${l.rate}% ${t(l.unit==='year'?'pa':'pm').toLowerCase()})`).join('\n'):t('e_loans');
+ }else{
+  const nums=aiFindNums(q.replace(/\b\d{4}-\d{2}-\d{2}\b/g,'')).filter(x=>!x.pct);
+  if(nums.length){
+   const amt=nums[0].v;
+   const isInc=/\b(salary|income|earned|received|bonus|freelance|refund|dividend|business|deposit|credited)\b|சம்பளம்|வருமானம்|वेतन|आय|salario|ingreso|cobré/.test(low);
+   const guess=aiGuessCat(q,isInc?'inc':null);
+   const type=isInc?'inc':(guess?guess.type:'exp');
+   const cat=guess?guess.cat:(type==='inc'?'Other income':'Other');
+   let date=today.startsWith(ym)?today:(ym+'-01');
+   const dm=q.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+   if(dm)date=dm[1];
+   else if(/\b(yesterday)\b|நேற்று|कल|ayer/.test(low)){const y=new Date(now);y.setDate(y.getDate()-1);date=`${y.getFullYear()}-${pad(y.getMonth()+1)}-${pad(y.getDate())}`}
+   const note=q.replace(/\b(spent|paid|bought|add|on|for|at|yesterday|today)\b/gi,'').replace(/₹|\$|€|£/g,'').replace(/\b\d[\d,]*(?:\.\d+)?(?:k|lakh|lakhs|l)?\b/gi,'').trim().slice(0,60);
+   const tx={id:nextId(),type,cat,amt,date,note};
+   S.tx.push(tx);ym=date.slice(0,7);redo();enqueue({op:'addTx',v:tx});
+   reply=t('ai_added',{ty:t(type),c:tc(cat),a:fmt(amt),d:date,b:fmt(stats(ym).bal)});
+  }else{
+   reply=t('ai_help');
+  }
+ }
+ aiMsgs.push({r:'b',txt:reply});
+ if(aiMsgs.length>40)aiMsgs=aiMsgs.slice(-40);
+ renderAI();
+}
 const redo=()=>{save();render();alertBox()};
-$('#ty').onchange=fillCat;
-$('#lang').onchange=e=>{S.lang=e.target.value;try{localStorage.setItem('hl_lang',S.lang)}catch(x){}redo();if(who)enqueue({op:'patchAcc',v:{lang:S.lang}})};
+$('#ty').onchange=()=>{manualCat=false;fillCat()};
+$('#ca').onchange=()=>{manualCat=true};
+$('#nt').oninput=e=>{if(manualCat)return;const g=aiGuessCat(e.target.value,$('#ty').value);if(g)$('#ca').value=g.cat};
+$('#lang').onchange=e=>{S.lang=e.target.value;try{localStorage.setItem('hl_lang',S.lang)}catch(x){}aiMsgs=[];redo();if(who)enqueue({op:'patchAcc',v:{lang:S.lang}})};
 $('#addTx').onclick=()=>{const amt=+$('#am').value,date=$('#dt').value;
  if(!(amt>0)||!date){$('#am').focus();return}
  const tx={id:nextId(),type:$('#ty').value,cat:$('#ca').value,amt,date,note:$('#nt').value.trim()};
- S.tx.push(tx);$('#am').value='';$('#nt').value='';ym=date.slice(0,7);redo();enqueue({op:'addTx',v:tx})};
+ S.tx.push(tx);$('#am').value='';$('#nt').value='';manualCat=false;ym=date.slice(0,7);redo();enqueue({op:'addTx',v:tx})};
 $('#addLoan').onclick=()=>{const principal=+$('#lp').value,rate=+$('#lr').value;
  if(!(principal>0)||$('#lr').value===''||!(rate>=0)){(principal>0?$('#lr'):$('#lp')).focus();return}
  const ln={id:nextId(),name:$('#ln').value.trim()||t('lph'),principal,rate,unit:$('#lu').value,tenure:Math.max(0,Math.floor(+$('#lt').value||0)),start:$('#ls').value||cm};
  S.loans.push(ln);['#ln','#lp','#lr','#lt'].forEach(i=>$(i).value='');redo();enqueue({op:'addLoan',v:ln})};
-document.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),l=e.target.closest('[data-l]');
+document.addEventListener('click',e=>{const d=e.target.closest('[data-d]'),l=e.target.closest('[data-l]'),aq=e.target.closest('[data-aiq]');
+ if(aq){aiRun(aq.dataset.aiq);return}
  if(d){const id=d.dataset.d;S.tx=S.tx.filter(x=>x.id!=id);redo();enqueue({op:'delTx',id})}
  else if(l){const id=l.dataset.l;S.loans=S.loans.filter(x=>x.id!=id);redo();enqueue({op:'delLoan',id})}});
+$('#ai_f').onsubmit=e=>{e.preventDefault();const v=$('#ai_q').value;if(!v.trim())return;$('#ai_q').value='';aiRun(v)};
 $$('nav button').forEach(b=>b.onclick=()=>{
  $$('nav button').forEach(x=>x.classList.toggle('on',x===b));
- ['month','year','loans','settings'].forEach(k=>$('#t-'+k).hidden=k!==b.dataset.t);
+ ['month','year','loans','ai','settings'].forEach(k=>$('#t-'+k).hidden=k!==b.dataset.t);
+ if(b.dataset.t==='ai')renderAI();
  if(who)syncDown()});
 $('#tg').onchange=e=>{S.target=Math.max(0,+e.target.value||0);redo();enqueue({op:'patchAcc',v:{target:S.target}})};
 $('#ym').onchange=e=>{ym=e.target.value||cm;render()};
@@ -370,7 +563,7 @@ async function submit(){
   await enter({access_token:res.data.session.access_token,refresh_token:res.data.session.refresh_token,expires_at:res.data.session.expires_at,user:res.data.user});
  }catch(e){m.textContent=t('e_net')}finally{btn.disabled=false}
 }
-$('#out').onclick=()=>{const lg=S.lang;setSession(null);S={cur:'₹',tx:[],loans:[],notify:true,last:'',lang:lg,target:0};$('#pw').value='';$$('nav button')[0].click();setMode('in');view()};
+$('#out').onclick=()=>{const lg=S.lang;setSession(null);S={cur:'₹',tx:[],loans:[],notify:true,last:'',lang:lg,target:0};aiMsgs=[];manualCat=false;$('#pw').value='';$$('nav button')[0].click();setMode('in');view()};
 $('#asw').onclick=()=>setMode(mode==='in'?'up':'in');
 $('#ssave').onclick=async()=>{
  const m=$('#smsg'),nu=$('#su').value.trim(),np=$('#sn').value,cp=$('#sp').value,btn=$('#ssave');
